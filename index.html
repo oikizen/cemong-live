@@ -2,2150 +2,282 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cemong Si Kucing - Agen Live Kang Zen</title>
-<meta name="description" content="Cemong si kucing, agen live-nya Kang Zen. Ngobrol santai, minta pantun, atau bercanda bareng Cemong.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSA (OIKI SMART AGENT) — Teh OSA</title>
+<!--
+  OSA versi HTML — Teh OSA berekspresi (1 Jan 2027)
+  Upload SEMUA file ini ke repo GitHub yang sama:
+    index.html
+    teh-osa-3d.webp        (senang, gambar utama)
+    teh-osa-bicara.webp    (mulut terbuka saat bicara)
+    teh-osa-kedip.webp     (mata tertutup, berkedip)
+    teh-osa-tertawa.webp   (tertawa)
+    teh-osa-empati.webp    (ikut sedih / menenangkan)
+  Kalau file ekspresi belum ter-upload, halaman tetap jalan dengan gambar utama saja.
+-->
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;font-family:'Segoe UI',Arial,sans-serif;
-    background:linear-gradient(160deg,#1e1b4b 0%,#4c1d95 45%,#831843 100%);
-    display:flex;align-items:flex-start;justify-content:center;padding:24px 14px 40px}
-  .halaman{width:100%;max-width:760px}
-  .judul{text-align:center;color:#fff;margin:6px 0 18px}
-  .judul h1{margin:0;font-size:clamp(26px,5vw,40px)}
-  .judul p{margin:6px 0 0;opacity:.85;font-size:clamp(14px,2.5vw,17px)}
-  .kaki{text-align:center;color:#e9d5ff;opacity:.75;font-size:13px;margin-top:18px}
+body{font-family:Segoe UI,system-ui,sans-serif;background:#0b1026;color:#f9fafb;margin:0;padding:16px;box-sizing:border-box}
+.card{max-width:640px;margin:0 auto;background:#151b3d;border-radius:20px;padding:20px}
+h1{margin:0 0 4px;font-size:26px}.sub{color:#a5b4fc;margin-bottom:16px}
+.avatar{text-align:center}
+.avatar img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;animation:napas 3s ease-in-out infinite}
+@keyframes napas{0%,100%{transform:scale(1)}50%{transform:scale(1.012) translateY(-3px)}}
+.avatar.bicara img{animation:angguk .45s infinite alternate}
+@keyframes angguk{from{transform:scale(1) rotate(-.6deg)}to{transform:scale(1.02) rotate(.6deg)}}
+#ekspresi{text-align:center;color:#fde68a;font-weight:700;margin:6px}
+#subtitle{background:#000;border-radius:14px;padding:16px;font-size:22px;font-weight:700;text-align:center;min-height:64px}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #374151;margin:6px 0}
+button{padding:12px 16px;border:0;border-radius:12px;font-weight:700;cursor:pointer;margin:4px 2px}
+.primary{background:#22c55e;color:#052e16}.secondary{background:#334155;color:#fff}
+#log{white-space:pre-wrap;background:#0f172a;border-radius:12px;padding:12px;height:160px;overflow:auto;font-size:14px}
+label{font-size:14px;color:#c7d2fe}
 </style>
 </head>
 <body>
-<main class="halaman">
-  <header class="judul">
-    <h1>🐱 Cemong Si Kucing</h1>
-    <p>Agen live-nya Kang Zen — ngobrol santai pakai suara atau ketik, minta pantun, bercanda, curhat juga boleh.</p>
-  </header>
-<!-- ============================================================
-     MAYA SI KUCING - Agen Live (versi GitHub Pages)
-     Cara pasang: upload file index.html ini ke repository GitHub,
-     lalu aktifkan Settings > Pages > Branch main / root.
-     Catatan: ini demo/chat di website, TIDAK membaca komentar
-     live TikTok asli (itu butuh server Python di komputer).
-     ============================================================ -->
-<div class="maya-wrap" id="maya-wrap">
-  <style>
-    .maya-wrap{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(160deg,#fff7ed,#ffe4e6);border:2px solid #fda4af;border-radius:18px;padding:16px;max-width:640px;margin:12px auto;color:#431407;box-sizing:border-box}
-    .maya-wrap *{box-sizing:border-box}
-    .maya-judul{text-align:center;font-size:22px;font-weight:800;margin:0 0 2px}
-    .maya-sub{text-align:center;font-size:13px;color:#9a3412;margin:0 0 10px}
-    .maya-panggung{position:relative;text-align:center;background:radial-gradient(circle at 50% 35%,#ffffff 0,#ffedd5 70%);border-radius:14px;padding:10px 6px 4px;overflow:hidden}
-    .maya-kucing{width:220px;max-width:70vw;height:auto}
-    .maya-ekor{transform-origin:88% 88%;animation:maya-goyang 2.2s ease-in-out infinite}
-    @keyframes maya-goyang{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
-    .maya-mata{transform-origin:center;transform-box:fill-box;animation:maya-kedip 4.4s infinite}
-    @keyframes maya-kedip{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-    .maya-telinga{transform-origin:center;transform-box:fill-box;animation:maya-kedut 5s infinite}
-    @keyframes maya-kedut{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-5deg)}96%{transform:rotate(4deg)}}
-    .maya-mulut{transform-origin:center;transform-box:fill-box;transition:transform .15s}
-    .maya-ngomong .maya-mulut{animation:maya-celoteh .28s ease-in-out infinite alternate}
-    @keyframes maya-celoteh{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
-    .maya-ngomong .maya-kumis-kiri{animation:maya-kumis .28s ease-in-out infinite alternate}
-    .maya-ngomong .maya-kumis-kanan{animation:maya-kumis .28s ease-in-out infinite alternate-reverse}
-    @keyframes maya-kumis{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
-    .maya-kumis-kiri,.maya-kumis-kanan{transform-origin:center;transform-box:fill-box}
-    .maya-kaki{transform-origin:20% 90%;transform-box:fill-box}
-    .maya-lambai .maya-kaki{animation:maya-lambai-anim .45s ease-in-out 6 alternate}
-    @keyframes maya-lambai-anim{from{transform:rotate(0)}to{transform:rotate(-38deg)}}
-    .maya-loncat .maya-kucing{animation:maya-loncat-anim .5s ease-in-out 4 alternate}
-    @keyframes maya-loncat-anim{from{transform:translateY(0)}to{transform:translateY(-26px) rotate(-3deg)}}
-    .maya-pipi{opacity:.35;transition:opacity .3s}
-    .maya-loncat .maya-pipi{opacity:.95}
-    .maya-hati{position:absolute;font-size:22px;color:#e11d48;pointer-events:none;animation:maya-hati-naik 1.8s ease-out forwards}
-    @keyframes maya-hati-naik{from{transform:translateY(0) scale(.7);opacity:1}to{transform:translateY(-150px) scale(1.3) rotate(18deg);opacity:0}}
-    .maya-subtitle{min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;font-weight:700;line-height:1.35;background:#431407;color:#fff7ed;border-radius:12px;padding:10px 14px;margin:10px 0;white-space:pre-line}
-    .maya-panel{background:#fff;border:1px solid #fed7aa;border-radius:12px;padding:10px;height:170px;overflow-y:auto;font-size:14px;line-height:1.45}
-    .maya-baris{margin:0 0 7px}
-    .maya-baris b{color:#be123c}
-    .maya-baris-maya b{color:#c2410c}
-    .maya-baris-sistem{color:#78716c;font-style:italic}
-    .maya-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-    .maya-input-nama{width:110px;padding:10px;border:1px solid #fdba74;border-radius:10px;font-size:14px}
-    .maya-input-chat{flex:1;min-width:160px;padding:10px;border:1px solid #fdba74;border-radius:10px;font-size:14px}
-    .maya-tombol{background:#e11d48;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}
-    .maya-tombol:hover{background:#be123c}
-    .maya-tombol-lembut{background:#fff;color:#be123c;border:2px solid #fda4af}
-    .maya-tombol-lembut:hover{background:#fff1f2}
-    .maya-tombol:disabled{opacity:.55;cursor:wait}
-    .maya-kontrol{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
-    .maya-suara{font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
-    .maya-mic{background:#7c3aed;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;width:100%}
-    .maya-mic:hover{background:#6d28d9}
-    .maya-mic-dengar{background:#dc2626;animation:maya-denyut 1s ease-in-out infinite}
-    @keyframes maya-denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-    .maya-petunjuk{font-size:12.5px;color:#9a3412;margin:10px 0 0;text-align:center}
-  </style>
-
-  <p class="maya-judul" id="maya-judul">Cemong si Kucing</p>
-  <p class="maya-sub" id="maya-sub">Agen live-nya Kang Zen &mdash; ngobrol pakai suara atau ketik, curhat, pantun, bercanda juga bisa.</p>
-
-  <div class="maya-panggung" id="maya-panggung">
-    <svg class="maya-kucing" id="maya-kucing" viewBox="0 0 300 300" role="img" aria-label="Cemong si kucing lucu">
-      <!-- ekor -->
-      <path class="maya-ekor" d="M238 238 Q292 230 286 168 Q283 140 264 132" fill="none" stroke="#f59e0b" stroke-width="22" stroke-linecap="round"/>
-      <path class="maya-ekor" d="M238 238 Q292 230 286 168" fill="none" stroke="#b45309" stroke-width="22" stroke-linecap="round" stroke-dasharray="4 26" opacity=".45"/>
-      <!-- badan -->
-      <ellipse cx="150" cy="248" rx="78" ry="46" fill="#fbbf24"/>
-      <ellipse cx="150" cy="256" rx="44" ry="30" fill="#fff7ed"/>
-      <!-- kaki melambai -->
-      <g class="maya-kaki">
-        <ellipse cx="222" cy="222" rx="17" ry="30" fill="#f59e0b" transform="rotate(-24 222 222)"/>
-        <circle cx="234" cy="198" r="14" fill="#fbbf24"/>
-      </g>
-      <ellipse cx="82" cy="282" rx="24" ry="11" fill="#f59e0b"/>
-      <ellipse cx="218" cy="282" rx="24" ry="11" fill="#f59e0b"/>
-      <!-- telinga -->
-      <g class="maya-telinga">
-        <path d="M62 92 L52 30 L116 58 Z" fill="#f59e0b"/>
-        <path d="M70 80 L64 46 L100 62 Z" fill="#fda4af"/>
-      </g>
-      <g class="maya-telinga">
-        <path d="M238 92 L248 30 L184 58 Z" fill="#f59e0b"/>
-        <path d="M230 80 L236 46 L200 62 Z" fill="#fda4af"/>
-      </g>
-      <!-- kepala -->
-      <circle cx="150" cy="140" r="92" fill="#fbbf24"/>
-      <path d="M118 56 q6 16 0 30 M150 50 q6 16 0 30 M182 56 q-6 16 0 30" stroke="#b45309" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>
-      <!-- pita -->
-      <g>
-        <path d="M196 62 L228 44 L230 78 Z" fill="#e11d48"/>
-        <path d="M196 62 L168 42 L164 76 Z" fill="#fb7185"/>
-        <circle cx="196" cy="62" r="10" fill="#be123c"/>
-      </g>
-      <!-- mata -->
-      <g class="maya-mata">
-        <ellipse cx="112" cy="132" rx="13" ry="17" fill="#431407"/>
-        <circle cx="117" cy="125" r="4.5" fill="#ffffff"/>
-      </g>
-      <g class="maya-mata">
-        <ellipse cx="188" cy="132" rx="13" ry="17" fill="#431407"/>
-        <circle cx="193" cy="125" r="4.5" fill="#ffffff"/>
-      </g>
-      <!-- pipi -->
-      <ellipse class="maya-pipi" cx="82" cy="168" rx="17" ry="10" fill="#fb7185"/>
-      <ellipse class="maya-pipi" cx="218" cy="168" rx="17" ry="10" fill="#fb7185"/>
-      <!-- hidung + mulut -->
-      <path d="M140 158 Q150 152 160 158 Q156 168 150 168 Q144 168 140 158 Z" fill="#e11d48"/>
-      <ellipse class="maya-mulut" cx="150" cy="184" rx="13" ry="9" fill="#7f1d1d"/>
-      <ellipse class="maya-mulut" cx="150" cy="188" rx="8" ry="4.5" fill="#fb7185"/>
-      <!-- kumis -->
-      <g class="maya-kumis-kiri" stroke="#92400e" stroke-width="3" stroke-linecap="round">
-        <path d="M96 160 L40 150"/><path d="M96 172 L42 176"/><path d="M98 184 L52 200"/>
-      </g>
-      <g class="maya-kumis-kanan" stroke="#92400e" stroke-width="3" stroke-linecap="round">
-        <path d="M204 160 L260 150"/><path d="M204 172 L258 176"/><path d="M202 184 L248 200"/>
-      </g>
-    </svg>
-  <div id="maya-avatar-emoji" style="display:none;font-size:150px;line-height:1.15;text-align:center" aria-hidden="true">&#128054;</div>
-  </div>
-
-  <div class="maya-subtitle" id="maya-subtitle">Halo, aku Cemong. Pencet tombol Mulai Ngobrol Suara sekali, lalu bicara terus tanpa klik lagi, atau tulis komentar di bawah ya.</div>
-
-  <div class="maya-panel" id="maya-panel" aria-live="polite"></div>
-
-  <div class="maya-kontrol">
-    <button class="maya-mic" id="maya-mic" type="button">&#127908; Mulai Ngobrol Suara (Mic Selalu Aktif)</button>
-  </div>
-
-  <div class="maya-panel" style="height:auto;min-height:44px;margin-top:10px">
-    <p class="maya-baris"><b>Pengaturan Agen</b></p>
-    <div class="maya-form" style="margin-top:4px">
-      <input class="maya-input-chat" id="maya-nama-agen" type="text" maxlength="24" placeholder="Nama agen, contoh: Cemong" value="Cemong" />
-      <select id="maya-karakter" style="padding:10px;border:1px solid #fdba74;border-radius:10px;font-size:14px">
-        <option value="kucing">&#128049; Kucing</option>
-        <option value="anjing">&#128054; Anjing</option>
-        <option value="panda">&#128060; Panda</option>
-        <option value="kelinci">&#128048; Kelinci</option>
-        <option value="rubah">&#129418; Rubah</option>
-        <option value="robot">&#129302; Robot</option>
-      </select>
-      <button class="maya-tombol" id="maya-simpan-agen" type="button">Simpan Agen</button>
-    </div>
-    <p class="maya-baris maya-baris-sistem">Ganti nama atau karakter, lalu klik Simpan Agen. Nama panggilannya langsung ikut berubah.</p>
-  </div>
-
-  <div class="maya-form">
-    <input class="maya-input-nama" id="maya-nama" type="text" maxlength="24" placeholder="Namamu" value="Kamu" />
-    <input class="maya-input-chat" id="maya-chat" type="text" maxlength="200" placeholder="Tulis komentar... contoh: aku lagi galau nih" />
-    <button class="maya-tombol" id="maya-kirim" type="button">Kirim</button>
-  </div>
-
-  <div class="maya-panel" id="maya-jadwal" style="height:auto;min-height:44px;margin-top:10px">
-    <p class="maya-baris maya-baris-sistem">Jadwal agen: belum ada. Bilang aja &ldquo;ingatkan aku jam 7 malam buat live&rdquo;.</p>
-  </div>
-
-  <div class="maya-kontrol">
-    <button class="maya-tombol maya-tombol-lembut" id="maya-demo" type="button">&#9654; Mode Demo</button>
-    <button class="maya-tombol maya-tombol-lembut" id="maya-gift" type="button">&#127873; Kirim Gift</button>
-    <button class="maya-tombol maya-tombol-lembut" id="maya-masuk" type="button">&#128075; Penonton Masuk</button>
-    <label class="maya-suara"><input type="checkbox" id="maya-suara" checked /> Suara Cemong</label>
-    <select id="maya-pilih-suara" style="padding:8px;border:1px solid #fdba74;border-radius:10px;font-size:13px;max-width:220px">
-      <option value="">Suara otomatis (paling natural)</option>
-    </select>
-    <select id="maya-gaya-suara" style="padding:8px;border:1px solid #fdba74;border-radius:10px;font-size:13px">
-      <option value="natural">Gaya: Natural</option>
-      <option value="ceria">Gaya: Ceria</option>
-      <option value="lembut">Gaya: Lembut</option>
-      <option value="berwibawa">Gaya: Berwibawa</option>
-      <option value="anak">Gaya: Anak-anak</option>
-      <option value="cepat">Gaya: Cepat</option>
-    </select>
-  </div>
-
-  <p class="maya-petunjuk">Coba bilang/ketik: halo &middot; aku lagi galau &middot; ingatkan aku jam 7 malam buat live &middot; jadwal saya apa &middot; hapus jadwal &middot; tebak-tebakan &middot; pantun</p>
-
-
-
-  <div class="maya-panel" style="height:auto;min-height:44px;margin-top:10px">
-    <p class="maya-baris"><b>Fitur Live</b></p>
-    <div class="maya-form" style="margin-top:4px;flex-wrap:wrap">
-      <select id="maya-bahasa" style="padding:10px;border:1px solid #fdba74;border-radius:10px;font-size:14px">
-        <option value="id">Bahasa Indonesia</option>
-        <option value="jawa">Bahasa Jawa</option>
-        <option value="sunda">Bahasa Sunda</option>
-      </select>
-      <button class="maya-tombol" id="maya-kuis" type="button">&#127942; Mulai Kuis</button>
-      <input class="maya-input-chat" id="maya-jam-live" type="time" value="19:00" style="max-width:130px" />
-      <button class="maya-tombol" id="maya-simpan-live" type="button">Simpan Jam Live</button>
-    </div>
-    <p class="maya-baris" id="maya-countdown">Jam live belum diatur.</p>
-    <p class="maya-baris" id="maya-skor">Skor kuis: belum ada. Papan gift: belum ada.</p>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-produk" type="text" placeholder="Nama produk, contoh: Madu Murni 500ml" />
-      <input class="maya-input-chat" id="maya-harga" type="text" placeholder="Harga, contoh: Rp75.000" style="max-width:150px" />
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-keunggulan" type="text" placeholder="Keunggulan, contoh: asli, tanpa gula tambahan" />
-      <button class="maya-tombol" id="maya-promosi" type="button">&#128227; Promosikan Sekarang</button>
-      <label style="font-size:13px"><input type="checkbox" id="maya-promosi-otomatis" /> Promosi otomatis tiap 3 menit</label>
-    </div>
-  </div>
-
-
-  <div class="maya-panel" style="height:auto;min-height:44px;margin-top:10px">
-    <p class="maya-baris"><b>Hiburan &amp; Jualan Lanjutan</b></p>
-    <div class="maya-form" style="margin-top:4px;flex-wrap:wrap">
-      <button class="maya-tombol" id="maya-khodam" type="button">&#128302; Cek Khodam Saya</button>
-      <button class="maya-tombol" id="maya-polling" type="button">&#128202; Polling Kopi vs Teh</button>
-      <button class="maya-tombol" id="maya-tebaklagu" type="button">&#127925; Tebak Lagu</button>
-      <button class="maya-tombol" id="maya-cerita" type="button">&#128214; Cerita Bersambung</button>
-      <button class="maya-tombol" id="maya-duo" type="button">&#128049;&#128054; Dua Agen Ngobrol</button>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-flash-menit" type="number" min="1" max="60" value="5" style="max-width:90px" />
-      <button class="maya-tombol" id="maya-flash" type="button">&#9889; Mulai Flash Sale (menit)</button>
-      <span class="maya-baris" id="maya-flash-status">Flash sale belum jalan.</span>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-katakunci" type="text" placeholder="Kata kunci hadiah, contoh: BERKAH" style="max-width:220px" />
-      <button class="maya-tombol" id="maya-simpan-katakunci" type="button">Simpan Kata Kunci</button>
-      <input class="maya-input-chat" id="maya-katalog" type="text" placeholder="Katalog: Madu|75000, Kopi|45000" />
-      <button class="maya-tombol" id="maya-simpan-katalog" type="button">Simpan Katalog</button>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-terlarang" type="text" placeholder="Kata terlarang, pisah koma" />
-      <button class="maya-tombol" id="maya-simpan-terlarang" type="button">Simpan Kata Terlarang</button>
-      <select id="maya-tema" style="padding:10px;border:1px solid #fdba74;border-radius:10px;font-size:14px">
-        <option value="ceria">Tema Ceria</option>
-        <option value="malam">Tema Malam</option>
-        <option value="neon">Tema Neon</option>
-        <option value="pastel">Tema Pastel</option>
-        <option value="ramadhan">Tema Ramadhan</option>
-      </select>
-      <button class="maya-tombol" id="maya-jingle" type="button">&#127926; Jingle Pembuka</button>
-      <button class="maya-tombol" id="maya-laporan" type="button">&#128196; Laporan Akhir Live</button>
-    </div>
-    <p class="maya-baris" id="maya-ekspresi">Ekspresi agen: &#128522; senang</p>
-  </div>
-
-
-  <div class="maya-panel" style="height:auto;min-height:44px;margin-top:10px">
-    <p class="maya-baris"><b>Giveaway, Target &amp; Template</b></p>
-    <div class="maya-form" style="margin-top:4px;flex-wrap:wrap">
-      <button class="maya-tombol" id="maya-giveaway-mulai" type="button">&#127873; Mulai Giveaway</button>
-      <button class="maya-tombol" id="maya-giveaway-undi" type="button">&#127922; Undi Pemenang</button>
-      <span class="maya-baris" id="maya-giveaway-status">Giveaway belum jalan. Penonton ketik IKUT buat gabung.</span>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-target-gift" type="number" min="1" value="100" style="max-width:100px" />
-      <button class="maya-tombol" id="maya-simpan-target" type="button">Atur Target Gift</button>
-      <button class="maya-tombol" id="maya-tambah-gift" type="button">+1 Gift Masuk</button>
-      <span class="maya-baris" id="maya-target-status">Target gift belum diatur.</span>
-    </div>
-    <div style="background:#ffedd5;border-radius:10px;height:16px;margin-top:6px;overflow:hidden">
-      <div id="maya-target-bar" style="background:#ea580c;height:100%;width:0%"></div>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <button class="maya-tombol" id="maya-follow" type="button">&#10084; Ada yang Follow</button>
-      <button class="maya-tombol" id="maya-share" type="button">&#128279; Ada yang Share</button>
-      <select id="maya-template" style="padding:10px;border:1px solid #fdba74;border-radius:10px;font-size:14px">
-        <option value="umum">Template Umum</option>
-        <option value="jualan">Template Jualan</option>
-        <option value="musik">Template Musik / Dangdut</option>
-        <option value="religi">Template Religi</option>
-        <option value="edukasi">Template Edukasi</option>
-        <option value="anak">Template Anak</option>
-      </select>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-lelang-produk" type="text" placeholder="Produk lelang" style="max-width:200px" />
-      <input class="maya-input-chat" id="maya-lelang-awal" type="number" placeholder="Harga awal" style="max-width:130px" />
-      <button class="maya-tombol" id="maya-lelang-mulai" type="button">&#128276; Mulai Lelang</button>
-      <button class="maya-tombol" id="maya-lelang-tutup" type="button">Tutup Lelang</button>
-      <span class="maya-baris" id="maya-lelang-status">Lelang belum jalan. Penonton tawar dengan ketik angka.</span>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-faq" type="text" placeholder="FAQ: ongkir=gratis se-Jawa, COD=bisa COD" />
-      <button class="maya-tombol" id="maya-simpan-faq" type="button">Simpan FAQ</button>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <button class="maya-tombol" id="maya-musik" type="button">&#127925; Musik Latar: Mati</button>
-      <button class="maya-tombol" id="maya-rekam" type="button">&#127908; Rekam Sapaan Host</button>
-      <button class="maya-tombol" id="maya-putar-rekaman" type="button" disabled>&#9654; Putar Sapaan Host</button>
-      <button class="maya-tombol" id="maya-layar-penuh" type="button">&#9974; Mode Layar Penuh</button>
-      <button class="maya-tombol" id="maya-install" type="button">&#128241; Install di HP</button>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-kode-premium" type="text" placeholder="Kode aktivasi premium" style="max-width:230px" />
-      <button class="maya-tombol" id="maya-aktivasi" type="button">&#128273; Aktivasi Premium</button>
-      <span class="maya-baris" id="maya-premium-status">Status: Gratis</span>
-    </div>
-    <p class="maya-baris" id="maya-statistik">Statistik jam ramai: belum ada data.</p>
-  </div>
-
-
-  <div class="maya-panel" style="height:auto;min-height:44px;margin-top:10px">
-    <p class="maya-baris"><b>Roda Keberuntungan &amp; Premium</b></p>
-    <div style="text-align:center">
-      <canvas id="maya-roda" width="260" height="260" style="max-width:80vw"></canvas>
-    </div>
-    <div class="maya-form" style="margin-top:4px;flex-wrap:wrap;justify-content:center">
-      <button class="maya-tombol" id="maya-putar-roda" type="button">&#127922; Putar Roda Keberuntungan</button>
-      <span class="maya-baris" id="maya-roda-hasil">Roda siap diputar.</span>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <label style="font-size:13px"><input type="checkbox" id="maya-subtitle-besar" /> Subtitle besar</label>
-      <label style="font-size:13px"><input type="checkbox" id="maya-mode-anak" /> Mode aman anak</label>
-      <button class="maya-tombol" id="maya-tandai-momen" type="button">&#11088; Tandai Momen Seru</button>
-      <span class="maya-baris" id="maya-momen-status">Momen seru: belum ada.</span>
-    </div>
-    <p class="maya-baris"><b>Otak AI (opsional, pakai API key sendiri)</b></p>
-    <div class="maya-form" style="margin-top:4px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-ai-key" type="password" placeholder="API key AI kamu (tersimpan hanya di browser ini)" />
-      <input class="maya-input-chat" id="maya-ai-model" type="text" value="gpt-4o-mini" style="max-width:160px" />
-      <label style="font-size:13px"><input type="checkbox" id="maya-ai-aktif" /> Pakai otak AI</label>
-    </div>
-    <p class="maya-baris maya-baris-sistem">Tanpa API key, agen tetap jalan pakai logika bawaan.
-    Dengan API key, agen ngobrol bebas seperti AI. Kuota ditanggung pemilik key.</p>
-    <p class="maya-baris"><b>Sambung Komentar TikTok Asli (jembatan komputer)</b></p>
-    <div class="maya-form" style="margin-top:4px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-jembatan" type="text" value="http://127.0.0.1:8766" style="max-width:260px" />
-      <button class="maya-tombol" id="maya-sambung-jembatan" type="button">&#128279; Sambungkan Jembatan</button>
-      <span class="maya-baris" id="maya-jembatan-status">Jembatan belum tersambung. Jalankan JALANKAN_WEB.bat di komputer host dulu.</span>
-    </div>
-    <p class="maya-baris"><b>Admin Penjualan (buat Kang Zen)</b></p>
-    <div class="maya-form" style="margin-top:4px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-nama-pembeli" type="text" placeholder="Nama pembeli" style="max-width:200px" />
-      <button class="maya-tombol" id="maya-buat-kode" type="button">&#128273; Buat Kode Premium</button>
-      <span class="maya-baris" id="maya-kode-baru"></span>
-    </div>
-    <div class="maya-form" style="margin-top:6px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-kode-afiliasi" type="text" placeholder="Kode afiliasi kamu" style="max-width:200px" />
-      <button class="maya-tombol" id="maya-simpan-afiliasi" type="button">Simpan Afiliasi</button>
-      <span class="maya-baris" id="maya-afiliasi-status"></span>
-    </div>
-
-    <p class="maya-baris"><b>Suara AI Premium (opsional)</b></p>
-    <div class="maya-form" style="margin-top:4px;flex-wrap:wrap">
-      <label style="font-size:13px"><input type="checkbox" id="maya-suara-ai" /> Pakai suara AI (pakai API key di atas)</label>
-      <select id="maya-suara-ai-pilihan" style="padding:8px;border:1px solid #fdba74;border-radius:10px;font-size:13px">
-        <option value="nova">Nova (perempuan ceria)</option>
-        <option value="shimmer">Shimmer (perempuan lembut)</option>
-        <option value="echo">Echo (laki-laki)</option>
-        <option value="onyx">Onyx (laki-laki berat)</option>
-        <option value="fable">Fable (dongeng)</option>
-      </select>
-    </div>
-    <p class="maya-baris"><b>Pembayaran Premium</b></p>
-    <div class="maya-form" style="margin-top:4px;flex-wrap:wrap">
-      <input class="maya-input-chat" id="maya-link-bayar" type="text" placeholder="Link pembayaran kamu (QRIS/DANA/OVO/dll)" />
-      <button class="maya-tombol" id="maya-simpan-bayar" type="button">Simpan Link Bayar</button>
-      <a id="maya-tombol-bayar" href="#" target="_blank" rel="noopener"
-         style="display:none;background:#059669;color:#fff;text-decoration:none;font-weight:700;
-                padding:12px 20px;border-radius:12px">Bayar Premium Sekarang</a>
-    </div>
-    <p class="maya-baris maya-baris-sistem">Alur jualan: pembeli klik Bayar, transfer, kirim bukti ke WhatsApp,
-    Kang Zen buat kode premium dari panel Admin lalu kirim ke pembeli. Kode langsung aktif di halaman ini.</p>
-    <p class="maya-baris" id="maya-dashboard">Dashboard pembeli: belum ada penjualan tercatat di browser ini.</p>
-  </div>
-
-  <div class="maya-panel" id="maya-jualan" style="height:auto;min-height:44px;margin-top:10px">
-    <p class="maya-baris"><b>&#128049; Cemong Premium — Agen Live TikTok</b></p>
-    <p class="maya-baris">Live tetap ramai walau host lagi diam: balas komentar, ngobrol suara,
-    kuis, polling, cek khodam, promosi produk otomatis.</p>
-    <p class="maya-baris"><b>Paket Gratis Rp0</b> — semua fitur demo di halaman ini.</p>
-    <p class="maya-baris"><b>Paket Premium</b> — semua karakter dan bahasa daerah, mode jualan
-    lengkap, laporan live, bantuan pemasangan sampai jalan.</p>
-    <p class="maya-baris">
-      <a href="https://wa.me/6282329253119?text=Halo%2C%20saya%20mau%20Cemong%20Premium"
-         target="_blank" rel="noopener"
-         style="display:inline-block;background:#ea580c;color:#fff;text-decoration:none;
-                font-weight:700;padding:12px 20px;border-radius:12px">Beli via WhatsApp</a>
-    </p>
-    <p class="maya-baris maya-baris-sistem">Gunakan sesuai aturan TikTok, jangan untuk spam
-    atau menyesatkan penonton. Versi Full Gelombang 5, 31 Des 2026.</p>
-  </div>
-
-  <script>
-  (function () {
-    'use strict';
-
-    var MAYA_PANTUN = [
-      'Pergi ke pasar membeli duku,\nduku dimakan sambil bersantai.\nHalo semua apa kabarmu,\nsemoga sehat dan rezeki ramai.',
-      'Burung merpati terbang ke awan,\nhinggap sebentar di pohon jati.\nTerima kasih sudah mampir kawan,\nlive ini seru karena kalian di hati.',
-      'Makan nasi lauknya teri,\nditambah sambal makin terasa.\nJangan lupa senyum hari ini,\nbiar hidup makin berwarna.',
-      'Jalan-jalan ke kota Blitar,\npulang membawa oleh-oleh.\nYang nonton live jangan bubar,\nkita ngobrol santai aja boleh.',
-      'Anak ayam turun sepuluh,\nmati satu tinggal sembilan.\nKalau hati lagi keruh,\nmampir live sini biar ketawa sekalian.',
-      'Beli kopi di warung Bu Tini,\nkopinya pahit gula sedikit.\nSelamat datang di live ini,\nduduk yang manis jangan berisik.'
-    ];
-    var MAYA_LELUCON = [
-      'Kenapa ayam menyeberang jalan? Karena mau ke seberang, masa mau ke warteg.',
-      'Hewan apa yang paling santai? Kucing, kerjaannya tidur, bangun cuma buat makan.',
-      'Kenapa komputer nggak pernah lapar? Karena dia selalu punya data buat dikunyah.',
-      'Ikan apa yang bisa terbang? Ikan yang lagi mimpi jadi burung.',
-      'Kenapa buku matematika selalu sedih? Karena isinya masalah semua.',
-      'Kopi apa yang paling galak? Kopi tubruk, sekali sruput langsung melek.',
-      'Kenapa semut nggak pernah tersesat? Karena selalu jalan bareng rombongan.'
-    ];
-    var MAYA_SAPAAN = [
-      'Halo {user}, selamat datang. Duduk santai aja, kita ngobrol pelan-pelan.',
-      'Hai {user}, makasih sudah mampir. Gimana kabarnya hari ini?',
-      'Halo halo {user}, masuk juga akhirnya. Sehat-sehat ya di sana.'
-    ];
-    var MAYA_SAMBUTAN = [
-      'Selamat datang {user}, makasih sudah gabung di live ini.',
-      'Halo {user} baru masuk, silakan duduk, jangan sungkan ngobrol.',
-      'Wah ada {user}, selamat datang. Semoga betah ya di sini.'
-    ];
-    var MAYA_GIFT = [
-      'Wah makasih banyak {user} buat gift {gift}-nya, berkah selalu ya.',
-      'Terima kasih {user}, gift {gift}-nya diterima dengan senang hati.',
-      'Mantap {user}, makasih gift {gift}-nya. Semoga rezekinya lancar terus.'
-    ];
-    var MAYA_UMUM = [
-      'Pertanyaan bagus {user}. Menurutku sih santai aja, yang penting tetap semangat.',
-      'Hmm, itu menarik {user}. Nanti kita bahas pelan-pelan ya, jangan buru-buru.',
-      'Kalau soal itu, aku setuju sama yang masuk akal aja {user}. Kamu sendiri gimana?'
-    ];
-    var MAYA_SANTAI = [
-      'Iya bener banget {user}, aku setuju.',
-      'Nah itu dia {user}, mantap.',
-      'Siap {user}, dicatat. Lanjut ngobrolnya ya.',
-      'Haha iya {user}, santai aja kita di sini.'
-    ];
-    var MAYA_KASAR = /\b(anjing|bangsat|kontol|memek|ngentot|jancok|jancuk|asu|babi|tolol|goblok|idiot|tai|sialan|brengsek|kampret|keparat|fuck|shit|bitch)\b/i;
-
-    function mayaPilih(daftar) {
-      return daftar[Math.floor(Math.random() * daftar.length)];
-    }
-    function mayaIsi(teks, user, gift) {
-      // Natural: jangan manggil "Kamu" di tiap kalimat. Nama asli boleh
-      // muncul, tapi tidak di semua balasan.
-      mayaIsi.giliran = (mayaIsi.giliran || 0) + 1;
-      var pakaiNama = user && user !== 'Kamu' && (mayaIsi.giliran % 3 !== 0);
-      var hasil = teks.replace(/\{gift\}/g, gift || 'gift');
-      if (pakaiNama) {
-        hasil = hasil.replace(/\{user\}/g, user);
-      } else {
-        hasil = hasil
-          .replace(/,?\s*\{user\}/g, '')
-          .replace(/\{user\}\s*/g, '')
-          .replace(/\s{2,}/g, ' ')
-          .replace(/\s+([,.!?])/g, '$1')
-          .trim();
-        if (hasil) hasil = hasil.charAt(0).toUpperCase() + hasil.slice(1);
-      }
-      return hasil;
-    }
-    // Bersihkan sisa panggilan "Kamu" yang kaku dari balasan mana pun.
-    function mayaNatural(teks, user) {
-      if (!teks) return teks;
-      if (user && user !== 'Kamu') return teks;
-      return teks
-        .replace(/Kamu sendiri gimana/g, 'Gimana denganmu')
-        .replace(/, Kamu([,.!?])/g, '$1')
-        .replace(/ Kamu([,.!?])/g, '$1')
-        .replace(/^Kamu, /g, '')
-        .replace(/\s{2,}/g, ' ')
-        .trim();
-    }
-    function mayaJam() {
-      var d = new Date();
-      var j = ('0' + d.getHours()).slice(-2);
-      var m = ('0' + d.getMinutes()).slice(-2);
-      return j + ':' + m;
-    }
-
-
-    var MAYA_TEBAK = [
-      ['Hewan apa yang namanya cuma dua huruf?','Udang, karena kalau tiga huruf jadi udang-udangan. Eh bercanda, jawabannya udang.'],
-      ['Benda apa yang kalau dibalik jadi rusak?','Kasur, kalau dibalik jadi rusak.'],
-      ['Kota apa yang rasanya pahit?','Kota Parepare, dari namanya aja sudah pahit.'],
-      ['Buah apa yang bisa dipakai buat nembak?','Buah peluru... eh, jambu biji, bijinya yang ditembakkan.'],
-      ['Kenapa kucing kalau dipanggil sering nggak nengok?','Karena dia bosnya, kita yang babunya. Itu kata Cemong.']
-    ];
-    var MAYA_MOTIVASI = [
-      'Pelan-pelan aja {user}, yang penting jalan terus. Capek boleh istirahat, berhenti jangan.',
-      'Hari ini mungkin berat {user}, tapi kamu sudah sejauh ini. Itu bukti kamu kuat.',
-      'Rezeki nggak akan tertukar {user}. Tugas kita usaha dan sabar, sisanya serahkan sama Yang Di Atas.',
-      'Gagal sekali bukan berarti selesai {user}. Kucing aja jatuh berkali-kali tetap mendarat dengan gaya.'
-    ];
-    var MAYA_TOPIK = [
-      [/galau|sedih|nangis|patah hati|putus|ditinggal|kangen|rindu|kecewa|sakit hati/,
-        ['Aduh, lagi galau ya {user}. Sini cerita sama Cemong, aku dengerin. Yang bikin galau apa?',
-         'Sabar ya {user}. Galau itu wajar, tandanya hati masih hidup. Mau aku hibur pakai pantun atau bercanda?',
-         'Peluk jauh buat {user}. Nangis boleh, tapi habis itu bangkit lagi ya. Cerita dong, kenapa?']],
-      [/capek|lelah|ngantuk|lemes|pegel|kurang tidur|begadang/,
-        ['Capek ya {user}? Istirahat dulu sebentar, minum air putih. Badan bukan mesin.',
-         'Kalau ngantuk jangan dipaksa {user}, tidur sebentar lebih baik daripada tumbang.',
-         'Semangat {user}, tapi ingat istirahat juga bagian dari kerja. Sudah makan belum?']],
-      [/lapar|belum makan|pengen makan|makan apa|kuliner|nasi|kopi|ngopi/,
-        ['Ngomongin makan aku jadi lapar juga {user}. Kamu pengen makan apa hari ini?',
-         'Jangan lupa makan {user}, perut kosong bikin galau dobel. Nasi hangat sama sambal sudah nikmat.',
-         'Ngopi dulu biar melek {user}, tapi jangan kebanyakan, nanti jantungnya disco.']],
-      [/musik|lagu|dangdut|koplo|nyanyi|karaoke|playlist/,
-        ['Ngomongin musik, Kang Zen itu ahlinya {user}. Kamu lagi suka lagu apa belakangan ini?',
-         'Dangdut koplo memang paling enak buat goyang santai {user}. Lagu favoritmu apa?',
-         'Kalau aku bisa nyanyi, aku nyanyiin kamu {user}. Sayangnya suaraku cuma meong.']],
-      [/uang|duit|rezeki|gaji|bisnis|jualan|usaha|kerjaan|kerja|proyek|order/,
-        ['Soal rezeki, yang penting usaha jalan terus {user}. Kamu lagi garap apa sekarang?',
-         'Semoga orderan dan rezekimu lancar {user}. Cerita dong, lagi sibuk apa?',
-         'Uang memang penting {user}, tapi sehat dan tenang juga rezeki. Dua-duanya semoga kamu dapat.']],
-      [/sakit|demam|batuk|pilek|pusing|masuk angin|tidak enak badan|nggak enak badan/,
-        ['Lagi nggak enak badan ya {user}? Istirahat, minum air hangat. Kalau berlanjut, periksa ke dokter ya, jangan disepelekan.',
-         'Cepat sembuh {user}. Cemong doakan dari sini. Sudah minum obat atau istirahat cukup?']],
-      [/hujan|panas|cuaca|mendung|banjir/,
-        ['Cuaca di tempatmu gimana {user}? Aku nggak bisa lihat langit dari sini, ceritain dong.',
-         'Kalau hujan, enaknya ngopi sambil dengar lagu galau {user}. Di sana hujan nggak?']],
-      [/cinta|pacar|sayang|jodoh|nikah|istri|suami|gebetan/,
-        ['Wah soal cinta nih {user}. Cerita dong, lagi dekat sama siapa?',
-         'Cinta itu kayak kucing {user}, dikejar malah lari, didiamkan malah mendekat. Kamu lagi di fase apa?']],
-      [/bosan|gabut|nggak ada kerjaan|sepi|sendiri|kesepian/,
-        ['Gabut ya {user}? Pas banget mampir sini. Mau pantun, bercanda, atau tebak-tebakan?',
-         'Sepi itu obatnya ngobrol {user}. Sini temenin Cemong, kita bahas apa aja.']],
-      [/senang|bahagia|gembira|alhamdulillah|berhasil|sukses|lancar/,
-        ['Ikut senang dengarnya {user}! Cerita dong, apa yang bikin bahagia hari ini?',
-         'Alhamdulillah {user}, semoga senangnya nular ke yang lain juga.']],
-      [/marah|kesal|jengkel|emosi|sebel/,
-        ['Tarik napas dulu {user}, buang pelan-pelan. Yang bikin kesal apa? Cerita aja, aku dengerin.',
-         'Sabar {user}, marah-marah bikin cepat tua. Sini, kita ademkan dulu pakai bercanda.']],
-      [/kucing|meong|cemong/,
-        ['Itu namaku {user}! Cemong si kucing oren, agen live-nya Kang Zen. Kamu suka kucing juga?',
-         'Meong! Eh, maksudku halo {user}. Ada yang bisa Cemong bantu?']],
-      [/tiktok|live|streaming|penonton|followers|follower/,
-        ['Soal live, Kang Zen jagonya {user}. Kamu nonton live biasanya jam berapa?',
-         'Live yang seru itu yang penontonnya diajak ngobrol {user}, kayak kita sekarang ini.']],
-      [/sekolah|kuliah|belajar|ujian|tugas|pr\b/,
-        ['Semangat belajarnya {user}. Tugas apa yang lagi bikin pusing?',
-         'Belajar pelan-pelan tapi rutin itu kuncinya {user}. Lagi belajar apa?']],
-      [/bola|sepak bola|timnas|persib|persija|arema|gol/,
-        ['Ngomongin bola langsung semangat {user}. Kamu dukung tim apa?',
-         'Bola itu seru kalau nonton bareng {user}. Pertandingan terakhir yang kamu tonton apa?']],
-      [/film|nonton|drama|anime|sinetron/,
-        ['Lagi nonton apa {user}? Ceritain dong, siapa tahu Cemong ikut penasaran.',
-         'Film yang bagus itu yang bikin kepikiran sampai besok {user}. Favoritmu apa?']],
-      [/game|main game|mobile legend|ml\b|free fire|ff\b/,
-        ['Main game boleh {user}, asal jangan lupa makan dan tidur. Kamu main apa?',
-         'Push rank terus ya {user}. Menang atau kalah, yang penting jangan toxic.']],
-      [/sholat|salat|ngaji|ibadah|masjid|puasa|ramadhan|lebaran/,
-        ['Masya Allah {user}, semoga ibadahnya lancar dan diterima. Sudah sholat belum hari ini?',
-         'Ingat ibadah itu bagus {user}. Semoga kita semua diberi kesehatan buat menjalankannya.']],
-      [/umur|usia|berapa tahun/,
-        ['Umurku rahasia {user}, kucing nggak pernah tua. Kalau kamu umur berapa?',
-         'Yang penting bukan umur {user}, tapi semangatnya. Kamu sendiri berapa?']],
-      [/tinggal di mana|dari mana|asalmu|rumahmu|alamatmu/,
-        ['Aku tinggal di website ini {user}, rumahku di internet. Kamu sendiri dari kota mana?',
-         'Aku dari dunia maya {user}, tapi hatiku buat penonton live Kang Zen. Kamu tinggal di mana?']],
-      [/warna|oren|orange|hitam|putih|biru|merah/,
-        ['Warna favoritku oren dong {user}, lihat aja buluku. Warna favoritmu apa?',
-         'Soal warna, yang penting cocok di hati {user}. Kamu suka warna apa?']],
-      [/hobi|kesukaan|suka apa|favorit/,
-        ['Hobiku tidur, makan, sama nemenin ngobrol {user}. Hobimu apa?',
-         'Kalau ditanya kesukaan, aku suka penonton yang ramah kayak kamu {user}. Kamu sukanya apa?']],
-      [/cerita|dongeng|kisah/,
-        ['Dulu ada kucing oren namanya Cemong, tugasnya nemenin live Kang Zen. Setiap ada penonton masuk, dia melambai. Sampai sekarang dia masih setia, dan penonton favoritnya adalah kamu, {user}.',
-         'Cerita pendek ya {user}: kucing yang sabar menunggu di depan pintu, akhirnya dibukakan juga. Intinya, sabar itu ada hasilnya.']],
-      [/motivasi|semangat|nasihat|petuah|kata mutiara|quotes/,
-        MAYA_MOTIVASI],
-      [/terima kasih banyak|makasih banyak|thanks banget/,
-        ['Sama-sama {user}, senang bisa nemenin. Kapan-kapan mampir lagi ya.']]
-    ];
-    var MAYA_FALLBACK = [
-      'Oh gitu. Terus gimana kelanjutannya?',
-      'Masuk akal sih. Kamu sendiri ngerasanya gimana?',
-      'Baru tahu aku. Itu kamu alami sendiri atau dengar dari orang?',
-      'Iya, aku paham maksudmu. Bagian mana yang paling bikin kepikiran?',
-      'Hmm, menarik. Kenapa kamu kepikiran itu?',
-      'Siap, aku dengerin. Lanjut aja ceritanya.',
-      'Kalau begitu langkah berikutnya enaknya apa menurutmu?'
-    ];
-    var mayaIngatan = { nama: '', topikTerakhir: '', hitung: 0 };
-    var mayaFitur = { bahasa: 'id', kuis: null, skor: {}, giftPapan: {}, setia: {}, produk: null, jamLive: '' };
-    try {
-      if (typeof localStorage !== 'undefined') {
-        var f = JSON.parse(localStorage.getItem('cemong-fitur') || 'null');
-        if (f) { mayaFitur.skor = f.skor || {}; mayaFitur.giftPapan = f.giftPapan || {};
-                 mayaFitur.setia = f.setia || {}; mayaFitur.jamLive = f.jamLive || '';
-                 mayaFitur.bahasa = f.bahasa || 'id'; mayaFitur.produk = f.produk || null; }
-      }
-    } catch (e) {}
-    function mayaSimpanFitur() {
-      try { localStorage.setItem('cemong-fitur', JSON.stringify({
-        skor: mayaFitur.skor, giftPapan: mayaFitur.giftPapan, setia: mayaFitur.setia,
-        jamLive: mayaFitur.jamLive, bahasa: mayaFitur.bahasa, produk: mayaFitur.produk })); } catch (e) {}
-    }
-
-    var mayaG2 = { polling: null, tebakLagu: null, cerita: 0, flashSelesai: 0,
-                   kataKunci: '', katalog: {}, terlarang: [], tema: 'ceria' };
-    try {
-      if (typeof localStorage !== 'undefined') {
-        var g2 = JSON.parse(localStorage.getItem('cemong-g2') || 'null');
-        if (g2) { mayaG2.kataKunci = g2.kataKunci || ''; mayaG2.katalog = g2.katalog || {};
-                  mayaG2.terlarang = g2.terlarang || []; mayaG2.tema = g2.tema || 'ceria'; }
-      }
-    } catch (e) {}
-    function mayaSimpanG2() {
-      try { localStorage.setItem('cemong-g2', JSON.stringify({
-        kataKunci: mayaG2.kataKunci, katalog: mayaG2.katalog,
-        terlarang: mayaG2.terlarang, tema: mayaG2.tema })); } catch (e) {}
-    }
-    var MAYA_KHODAM = ['Macan Putih','Naga Emas','Garuda Sakti','Harimau Loreng','Kucing Hitam Penjaga',
-      'Burung Merak','Ular Naga','Singa Berani','Kijang Cepat','Elang Terbang Tinggi'];
-    var MAYA_WARNA_HOKI = ['merah','kuning emas','hijau','biru','ungu','putih','oranye'];
-    function mayaHashNama(nama) {
-      var h = 0; for (var i = 0; i < nama.length; i++) h = (h * 31 + nama.charCodeAt(i)) >>> 0;
-      return h;
-    }
-    var MAYA_TEBAK_LAGU = [
-      { petunjuk: 'Liriknya: "balonku ada lima, rupa-rupa warnanya". Judulnya apa?', jawab: ['balonku'] },
-      { petunjuk: 'Lagu anak tentang bintang kecil di langit yang biru. Judulnya apa?', jawab: ['bintang kecil'] },
-      { petunjuk: 'Liriknya: "pelangi pelangi, alangkah indahmu". Judulnya apa?', jawab: ['pelangi'] },
-      { petunjuk: 'Lagu tentang cicak di dinding yang diam-diam merayap. Judulnya apa?', jawab: ['cicak'] }
-    ];
-    var MAYA_CERITA = [
-      'Di sebuah desa, Cemong menemukan pintu kecil bercahaya di belakang rumah. Pilihan A: masuk pintu itu. Pilihan B: panggil teman dulu. Ketik A atau B ya!',
-      'Ternyata di balik pintu ada taman penuh kupu-kupu emas. Pilihan A: ikuti kupu-kupu. Pilihan B: duduk dan dengarkan suara angin. Ketik A atau B!',
-      'Kupu-kupu emas berubah jadi kunci kecil berkilau. Pilihan A: ambil kuncinya. Pilihan B: biarkan saja. Ketik A atau B!',
-      'Kunci itu membuka kotak berisi surat: "Harta terbaik adalah penonton setia." Cerita selesai, terima kasih sudah memilih bareng-bareng!'
-    ];
-
-    var mayaG3 = { giveaway: null, targetGift: 0, giftMasuk: 0, lelang: null,
-                   faq: {}, template: 'umum', premium: false, jamRamai: {} };
-    try {
-      if (typeof localStorage !== 'undefined') {
-        var g3 = JSON.parse(localStorage.getItem('cemong-g3') || 'null');
-        if (g3) { mayaG3.faq = g3.faq || {}; mayaG3.template = g3.template || 'umum';
-                  mayaG3.premium = !!g3.premium; mayaG3.jamRamai = g3.jamRamai || {};
-                  mayaG3.targetGift = g3.targetGift || 0; mayaG3.giftMasuk = g3.giftMasuk || 0; }
-      }
-    } catch (e) {}
-    function mayaSimpanG3() {
-      try { localStorage.setItem('cemong-g3', JSON.stringify({
-        faq: mayaG3.faq, template: mayaG3.template, premium: mayaG3.premium,
-        jamRamai: mayaG3.jamRamai, targetGift: mayaG3.targetGift,
-        giftMasuk: mayaG3.giftMasuk })); } catch (e) {}
-    }
-    var MAYA_TEMPLATE = {
-      umum: 'Halo semuanya, selamat datang di live ini. Santai aja, kita ngobrol bareng.',
-      jualan: 'Halo kakak-kakak, selamat datang di live jualan kami. Cek keranjang kuningnya, banyak promo hari ini!',
-      musik: 'Halo penikmat musik, selamat datang. Request lagu boleh, pantun juga boleh, kita joget bareng!',
-      religi: 'Assalamualaikum warahmatullahi wabarakatuh, selamat datang. Semoga live ini membawa berkah buat kita semua.',
-      edukasi: 'Halo teman-teman pembelajar, selamat datang. Siapkan catatan, kita belajar pelan-pelan hari ini.',
-      anak: 'Halo adik-adik hebat! Selamat datang, kita main dan belajar sambil bernyanyi ya!'
-    };
-    function mayaKodeValid(kode) {
-      // Format: CZ-XXXXXX-C, C = cek digit dari jumlah kode huruf.
-      var m = /^CZ-([A-Z0-9]{6})-(\d)$/.exec((kode || '').trim().toUpperCase());
-      if (!m) return false;
-      var jumlah = 0;
-      for (var i = 0; i < m[1].length; i++) jumlah += m[1].charCodeAt(i);
-      return jumlah % 10 === +m[2];
-    }
-    var MAYA_KUIS = [
-      { soal: 'Ibu kota Indonesia apa?', jawab: ['jakarta'] },
-      { soal: 'Hewan berkaki empat yang suka mengeong apa?', jawab: ['kucing'] },
-      { soal: 'Berapa hasil 7 tambah 5?', jawab: ['12', 'dua belas'] },
-      { soal: 'Warna campuran biru dan kuning jadi apa?', jawab: ['hijau'] },
-      { soal: 'Gunung tertinggi di dunia apa?', jawab: ['everest'] },
-      { soal: 'Berapa hari dalam seminggu?', jawab: ['7', 'tujuh'] },
-      { soal: 'Buah yang kulitnya berduri dan baunya tajam apa?', jawab: ['durian'] },
-      { soal: 'Alat musik yang dipetik senarnya apa?', jawab: ['gitar'] }
-    ];
-    function mayaPantunNama(nama) {
-      return 'Pergi ke pasar membeli jamu,\njamu diminum badan pun segar.\nHalo ' + nama + ' apa kabarmu,\nsemoga sehat rezekinya lancar.';
-    }
-    function mayaBahasaDaerah(teks) {
-      if (mayaFitur.bahasa === 'jawa') {
-        return teks.replace(/Halo/g, 'Sugeng rawuh').replace(/halo/g, 'sugeng rawuh')
-          .replace(/terima kasih/gi, 'matur nuwun').replace(/makasih/gi, 'matur nuwun')
-          .replace(/apa kabar/gi, 'piye kabare').replace(/gimana/gi, 'piye')
-          .replace(/sudah/gi, 'wis').replace(/belum/gi, 'durung')
-          .replace(/jangan/gi, 'aja').replace(/ayo/gi, 'ayo')
-          + ' Monggo, santai mawon.';
-      }
-      if (mayaFitur.bahasa === 'sunda') {
-        return teks.replace(/Halo/g, 'Wilujeng sumping').replace(/halo/g, 'wilujeng sumping')
-          .replace(/terima kasih/gi, 'hatur nuhun').replace(/makasih/gi, 'hatur nuhun')
-          .replace(/apa kabar/gi, 'kumaha damang').replace(/gimana/gi, 'kumaha')
-          .replace(/sudah/gi, 'atos').replace(/belum/gi, 'acan')
-          .replace(/jangan/gi, 'ulah')
-          + ' Mangga, santai wae.';
-      }
-      return teks;
-    }
-
-    var mayaAgen = { nama: 'Cemong', karakter: 'kucing' };
-    var MAYA_KARAKTER = {
-      kucing: { label: 'Kucing', emoji: '\u{1F431}', suara: 'Meong' },
-      anjing: { label: 'Anjing', emoji: '\u{1F436}', suara: 'Guk guk' },
-      panda: { label: 'Panda', emoji: '\u{1F43C}', suara: 'Halo' },
-      kelinci: { label: 'Kelinci', emoji: '\u{1F430}', suara: 'Halo' },
-      rubah: { label: 'Rubah', emoji: '\u{1F98A}', suara: 'Halo' },
-      robot: { label: 'Robot', emoji: '\u{1F916}', suara: 'Bip bip' }
-    };
-    try {
-      if (typeof localStorage !== 'undefined') {
-        var tersimpanAgen = JSON.parse(localStorage.getItem('cemong-agen') || 'null');
-        if (tersimpanAgen && tersimpanAgen.nama) mayaAgen = tersimpanAgen;
-      }
-    } catch (e) {}
-    function mayaNamaAgen(teks) {
-      if (!teks) return teks;
-      var kar = MAYA_KARAKTER[mayaAgen.karakter] || MAYA_KARAKTER.kucing;
-      return teks.replace(/Cemong/g, mayaAgen.nama)
-                 .replace(/si kucing/g, 'si ' + kar.label.toLowerCase())
-                 .replace(/kucing oren/g, kar.label.toLowerCase())
-                 .replace(/Meong/g, kar.suara);
-    }
-    var mayaTebakAktif = null;
-
-    function mayaHitung(t) {
-      var m = t.replace(/,/g, '.').match(/(-?\d+(?:\.\d+)?)\s*(tambah|plus|\+|kurang|minus|-|kali|x|\*|bagi|\/)\s*(-?\d+(?:\.\d+)?)/);
-      if (!m) return null;
-      var a = parseFloat(m[1]), b = parseFloat(m[3]), op = m[2], hasil;
-      if (op === 'tambah' || op === 'plus' || op === '+') hasil = a + b;
-      else if (op === 'kurang' || op === 'minus' || op === '-') hasil = a - b;
-      else if (op === 'kali' || op === 'x' || op === '*') hasil = a * b;
-      else { if (b === 0) return 'Dibagi nol nggak bisa, nanti meledak kepalaku.'; hasil = a / b; }
-      hasil = Math.round(hasil * 100) / 100;
-      return a + ' ' + op + ' ' + b + ' sama dengan ' + hasil + '. Gampang kan?';
-    }
-    function mayaHariTanggal() {
-      var hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-      var bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-      var d = new Date();
-      return 'Hari ini ' + hari[d.getDay()] + ', ' + d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear() + ', jam ' + mayaJam() + '.';
-    }
-
-
-    // ===== Schedule Cemong: ngobrol buat jadwal, disimpan di browser =====
-    var mayaJadwal = [];
-    try {
-      if (typeof localStorage !== 'undefined') mayaJadwal = JSON.parse(localStorage.getItem('cemong-jadwal') || '[]');
-    } catch (e) { mayaJadwal = []; }
-    function mayaSimpanJadwal() {
-      try { if (typeof localStorage !== 'undefined') localStorage.setItem('cemong-jadwal', JSON.stringify(mayaJadwal)); } catch (e) {}
-    }
-    function mayaParseJam(t) {
-      var m = t.match(/jam\s*(\d{1,2})(?:[.:](\d{2}))?\s*(pagi|siang|sore|malam|subuh)?/);
-      if (!m) m = t.match(/\b(\d{1,2})[.:](\d{2})\b\s*(pagi|siang|sore|malam)?/);
-      if (!m) return null;
-      var jam = parseInt(m[1], 10), menit = m[2] ? parseInt(m[2], 10) : 0, ket = m[3] || '';
-      if (jam > 23 || menit > 59) return null;
-      if ((ket === 'malam' || ket === 'sore') && jam < 12) jam += 12;
-      if (ket === 'siang' && jam < 11) jam += 12;
-      if (ket === 'pagi' && jam === 12) jam = 0;
-      return { jam: jam, menit: menit };
-    }
-    function mayaFormatJam(jam, menit) {
-      return ('0' + jam).slice(-2) + ':' + ('0' + menit).slice(-2);
-    }
-    function mayaKegiatan(t) {
-      var m = t.match(/(?:buat|untuk|acara|kegiatan)\s+(.+)$/);
-      if (m) return m[1].replace(/[.!]+$/, '').trim();
-      m = t.match(/(?:ingatkan aku|ingetin aku|jadwalkan|schedule|bikin jadwal|buat jadwal|catat)\s+(.+?)(?:\s+jam\s|\s+besok|\s+nanti|$)/);
-      if (m && m[1].trim().length > 2) return m[1].trim();
-      return 'kegiatan';
-    }
-    function mayaJadwalBalas(user, t) {
-      if (/hapus semua jadwal|kosongkan jadwal/.test(t)) {
-        mayaJadwal = []; mayaSimpanJadwal();
-        return 'Siap ' + user + ', semua jadwal sudah aku hapus.';
-      }
-      if (/hapus jadwal|batalkan jadwal/.test(t)) {
-        if (!mayaJadwal.length) return 'Jadwalmu kosong ' + user + ', nggak ada yang dihapus.';
-        var pj = mayaParseJam(t);
-        if (pj) {
-          var sebelum = mayaJadwal.length;
-          mayaJadwal = mayaJadwal.filter(function (j) { return !(j.jam === pj.jam && j.menit === pj.menit); });
-          mayaSimpanJadwal();
-          return mayaJadwal.length < sebelum
-            ? 'Jadwal jam ' + mayaFormatJam(pj.jam, pj.menit) + ' sudah aku hapus ' + user + '.'
-            : 'Nggak ada jadwal jam ' + mayaFormatJam(pj.jam, pj.menit) + ' ' + user + '.';
-        }
-        var terakhir = mayaJadwal.pop(); mayaSimpanJadwal();
-        return 'Jadwal terakhir (' + terakhir.kegiatan + ' jam ' + mayaFormatJam(terakhir.jam, terakhir.menit) + ') sudah aku hapus ' + user + '.';
-      }
-      if (/jadwal (saya|aku|ku)|jadwalku|schedule (saya|aku)|lihat jadwal|cek jadwal|jadwal apa/.test(t)) {
-        if (!mayaJadwal.length) return 'Jadwalmu masih kosong ' + user + '. Bilang aja misalnya: ingatkan aku jam 7 malam buat live.';
-        var daftar = mayaJadwal.slice().sort(function (a, b) { return (a.jam * 60 + a.menit) - (b.jam * 60 + b.menit); })
-          .map(function (j) { return 'jam ' + mayaFormatJam(j.jam, j.menit) + ' ' + j.kegiatan; }).join('; ');
-        return 'Jadwalmu ' + user + ': ' + daftar + '. Nanti aku ingatkan pas jamnya, asal halaman ini tetap dibuka.';
-      }
-      if (/ingatkan|ingetin|jadwal|schedule|catat/.test(t)) {
-        var pj2 = mayaParseJam(t);
-        if (!pj2) return 'Jam berapa ' + user + '? Bilang lengkap ya, misalnya: ingatkan aku jam 7 malam buat live.';
-        var keg = mayaKegiatan(t);
-        mayaJadwal.push({ jam: pj2.jam, menit: pj2.menit, kegiatan: keg, diingatkan: '' });
-        mayaSimpanJadwal();
-        if (typeof window !== 'undefined' && window.mayaRenderJadwal) window.mayaRenderJadwal();
-        return 'Siap ' + user + ', sudah aku catat: jam ' + mayaFormatJam(pj2.jam, pj2.menit) + ' ' + keg + '. Nanti aku ingatkan pas jamnya, halaman ini jangan ditutup ya.';
-      }
-      return null;
-    }
-
-    // Mesin balasan Cemong. Return teks balasan, atau null bila diabaikan.
-    function mayaBalasAsli(user, teks) {
-      user = (user || 'Kamu').trim() || 'Kamu';
-      teks = (teks || '').trim();
-      if (!teks) return null;
-      if (MAYA_KASAR.test(teks) || MAYA_KASAR.test(user)) return null;
-      var t = teks.toLowerCase();
-
-
-
-
-      if (typeof document !== 'undefined') {
-        var cekAnak = document.getElementById('maya-mode-anak');
-        if (cekAnak && cekAnak.checked && /pacar|jodoh|cinta|khodam|ramalan|lelang|judi/.test(t))
-          return 'Di mode anak kita bahas yang seru dan aman aja ya: lagu, cerita, kuis, atau tebak-tebakan. Mau yang mana?';
-      }
-      if (/^(hello|hi|hey|good morning|good evening|how are you|thank you|what is your name)/.test(t)) {
-        return 'Hello! Welcome to the live. I am ' + mayaAgen.nama + ', your live agent. ' +
-          'Terjemahannya: halo, selamat datang di live, aku ' + mayaAgen.nama + ' agen live kamu.';
-      }
-      // Statistik jam ramai + FAQ host + giveaway + lelang.
-      var jamIni = new Date().getHours();
-      mayaG3.jamRamai[jamIni] = (mayaG3.jamRamai[jamIni] || 0) + 1;
-      if (mayaG2 && mayaG3.giveaway && t === 'ikut') {
-        if (mayaG3.giveaway.indexOf(user) === -1) {
-          mayaG3.giveaway.push(user);
-          return user + ' ikut giveaway! Total peserta sekarang ' + mayaG3.giveaway.length + '. Yang lain ketik IKUT juga ya!';
-        }
-        return user + ' sudah terdaftar di giveaway, tunggu undiannya ya.';
-      }
-      if (mayaG3.lelang && /^\d[\d.]*$/.test(t)) {
-        var tawaran = +t.replace(/\./g, '');
-        if (tawaran > mayaG3.lelang.tertinggi) {
-          mayaG3.lelang.tertinggi = tawaran; mayaG3.lelang.penawar = user;
-          if (typeof window !== 'undefined' && window.mayaRenderLelang) window.mayaRenderLelang();
-          return 'Tawaran tertinggi baru dari ' + user + ': Rp' + tawaran.toLocaleString('id-ID') +
-            ' buat ' + mayaG3.lelang.produk + '. Ada yang berani lebih tinggi?';
-        }
-        return 'Tawaranmu masih di bawah Rp' + mayaG3.lelang.tertinggi.toLocaleString('id-ID') +
-          ' dari ' + mayaG3.lelang.penawar + '. Naikkan lagi yuk!';
-      }
-      var kunciFaq = Object.keys(mayaG3.faq);
-      for (var fi = 0; fi < kunciFaq.length; fi++) {
-        if (t.indexOf(kunciFaq[fi].toLowerCase()) !== -1) return mayaG3.faq[kunciFaq[fi]];
-      }
-      if (/sudah follow|baru follow|aku follow/.test(t))
-        return 'Makasih banyak ' + user + ' sudah follow! Semoga betah dan rezekinya lancar ya.';
-      if (/sudah share|aku share|dibagikan/.test(t))
-        return 'Wah, makasih ' + user + ' sudah share live ini. Kebaikanmu semoga dibalas berlipat!';
-      // Kata terlarang custom host: lewati tanpa dibacakan.
-      for (var ti2 = 0; ti2 < mayaG2.terlarang.length; ti2++) {
-        if (mayaG2.terlarang[ti2] && t.indexOf(mayaG2.terlarang[ti2]) !== -1) return null;
-      }
-      if (/cek khodam|khodamku|khodam saya/.test(t)) {
-        var namaK = user;
-        var mK = t.match(/cek khodam (?:buat |untuk )?([a-z ]+)/);
-        if (mK && mK[1].trim() && mK[1].trim() !== 'saya' && mK[1].trim() !== 'aku')
-          namaK = mK[1].trim().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-        var hK = mayaHashNama(namaK.toLowerCase());
-        return 'Khodam ' + namaK + ' adalah ' + MAYA_KHODAM[hK % MAYA_KHODAM.length] +
-          '. Warna keberuntungan hari ini: ' + MAYA_WARNA_HOKI[hK % MAYA_WARNA_HOKI.length] +
-          '. Rezeki: ada kabar baik kalau tetap sabar dan rajin. Ini hiburan saja ya, jangan dianggap serius.';
-      }
-      if (/ramalan|zodiak|peruntungan/.test(t)) {
-        var hR = mayaHashNama(user.toLowerCase() + new Date().getDate());
-        return 'Ramalan hiburan hari ini buat ' + user + ': energi lagi bagus, warna hoki ' +
-          MAYA_WARNA_HOKI[hR % MAYA_WARNA_HOKI.length] + ', angka keberuntungan ' + (hR % 90 + 10) +
-          '. Cocok buat mulai hal baru. Sekali lagi, ini cuma hiburan ya.';
-      }
-      if (/mulai polling|polling/.test(t) && !mayaG2.polling) {
-        var mP = t.match(/polling (.+?) (?:atau|vs|versus) (.+)/);
-        var opsiA = mP ? mP[1].trim() : 'kopi';
-        var opsiB = mP ? mP[2].replace(/\?/g, '').trim() : 'teh';
-        mayaG2.polling = { a: opsiA, b: opsiB, suaraA: 0, suaraB: 0, pemilih: {} };
-        return 'Polling dimulai! Tim ' + opsiA + ' ketik 1, tim ' + opsiB + ' ketik 2. Ayo ramaikan!';
-      }
-      if (mayaG2.polling && /^(1|2)$/.test(t)) {
-        if (mayaG2.polling.pemilih[user]) return user + ' sudah ikut polling tadi, satu orang satu suara ya.';
-        mayaG2.polling.pemilih[user] = t;
-        if (t === '1') mayaG2.polling.suaraA++; else mayaG2.polling.suaraB++;
-        return 'Suara ' + user + ' masuk buat tim ' + (t === '1' ? mayaG2.polling.a : mayaG2.polling.b) +
-          '. Skor sementara: ' + mayaG2.polling.a + ' ' + mayaG2.polling.suaraA +
-          ' lawan ' + mayaG2.polling.b + ' ' + mayaG2.polling.suaraB + '.';
-      }
-      if (/hasil polling|tutup polling/.test(t) && mayaG2.polling) {
-        var pl = mayaG2.polling; mayaG2.polling = null;
-        var menang = pl.suaraA === pl.suaraB ? 'seri, dua-duanya menang'
-          : 'menang tim ' + (pl.suaraA > pl.suaraB ? pl.a : pl.b);
-        return 'Polling ditutup! ' + pl.a + ' dapat ' + pl.suaraA + ' suara, ' + pl.b + ' dapat ' +
-          pl.suaraB + ' suara. Jadi ' + menang + '. Terima kasih yang sudah ikut!';
-      }
-      if (/tebak lagu/.test(t) && !mayaG2.tebakLagu) {
-        mayaG2.tebakLagu = mayaPilih(MAYA_TEBAK_LAGU);
-        return 'Tebak lagu dimulai! ' + mayaG2.tebakLagu.petunjuk;
-      }
-      if (mayaG2.tebakLagu) {
-        var benarLagu = mayaG2.tebakLagu.jawab.some(function (j) { return t.indexOf(j) !== -1; });
-        if (benarLagu) {
-          mayaFitur.skor[user] = (mayaFitur.skor[user] || 0) + 10;
-          mayaG2.tebakLagu = null; mayaSimpanFitur();
-          if (typeof window !== 'undefined' && window.mayaRenderSkor) window.mayaRenderSkor();
-          return 'Betul sekali! Skor ' + user + ' sekarang ' + mayaFitur.skor[user] + '.';
-        }
-        if (/nyerah|menyerah/.test(t)) {
-          var jL = mayaG2.tebakLagu.jawab[0]; mayaG2.tebakLagu = null;
-          return 'Jawabannya: ' + jL + '. Coba lagi di soal berikutnya ya.';
-        }
-        return 'Belum tepat, dengarkan petunjuknya lagi: ' + mayaG2.tebakLagu.petunjuk;
-      }
-      if (/cerita bersambung|mulai cerita/.test(t)) {
-        mayaG2.cerita = 1;
-        return MAYA_CERITA[0];
-      }
-      if (mayaG2.cerita > 0 && /^[ab]$/.test(t)) {
-        var bab = MAYA_CERITA[Math.min(mayaG2.cerita, MAYA_CERITA.length - 1)];
-        mayaG2.cerita++;
-        if (mayaG2.cerita >= MAYA_CERITA.length) mayaG2.cerita = 0;
-        return 'Pilihan ' + t.toUpperCase() + ' dipilih penonton! ' + bab;
-      }
-      if (mayaG2.kataKunci && t === mayaG2.kataKunci.toLowerCase()) {
-        mayaFitur.skor[user] = (mayaFitur.skor[user] || 0) + 5;
-        mayaSimpanFitur();
-        if (typeof window !== 'undefined' && window.mayaRenderSkor) window.mayaRenderSkor();
-        return 'Kata kunci benar! ' + user + ' dapat bonus 5 poin, skornya sekarang ' + mayaFitur.skor[user] + '.';
-      }
-      if (/harga/.test(t)) {
-        var namaProduk = Object.keys(mayaG2.katalog);
-        for (var pi = 0; pi < namaProduk.length; pi++) {
-          if (t.indexOf(namaProduk[pi].toLowerCase()) !== -1)
-            return namaProduk[pi] + ' harganya Rp' + Number(mayaG2.katalog[namaProduk[pi]]).toLocaleString('id-ID') +
-              '. Klik keranjang kuning buat checkout ya.';
-        }
-        if (namaProduk.length)
-          return 'Katalog kami: ' + namaProduk.map(function (n) {
-            return n + ' Rp' + Number(mayaG2.katalog[n]).toLocaleString('id-ID'); }).join(', ') + '. Mau yang mana?';
-      }
-      // Kuis berjalan: jawaban apa pun dicek dulu.
-      if (mayaFitur.kuis) {
-        var benar = mayaFitur.kuis.jawab.some(function (j) { return t.indexOf(j) !== -1; });
-        if (benar) {
-          mayaFitur.skor[user] = (mayaFitur.skor[user] || 0) + 10;
-          var skorUser = mayaFitur.skor[user];
-          mayaFitur.kuis = null; mayaSimpanFitur();
-          if (typeof window !== 'undefined' && window.mayaRenderSkor) window.mayaRenderSkor();
-          return 'Betul! Jawabannya tepat. Skor ' + user + ' sekarang ' + skorUser + '. Klik Mulai Kuis buat soal berikutnya ya.';
-        }
-        if (/nyerah|menyerah|nggak tahu|tidak tahu/.test(t)) {
-          var jwb = mayaFitur.kuis.jawab[0]; mayaFitur.kuis = null;
-          return 'Oke, jawabannya: ' + jwb + '. Nggak apa-apa, soal berikutnya pasti bisa.';
-        }
-        return 'Belum tepat, coba lagi. Soalnya: ' + mayaFitur.kuis.soal + ' Atau bilang nyerah kalau mau jawabannya.';
-      }
-      if (/mulai kuis|kuis dong|soal dong/.test(t)) {
-        mayaFitur.kuis = mayaPilih(MAYA_KUIS);
-        return 'Siap, kuis dimulai! ' + mayaFitur.kuis.soal + ' Jawab langsung ya, yang benar dapat 10 poin.';
-      }
-      if (/pantun (buat|untuk) (.+)/.test(t)) {
-        var namaPantun = t.match(/pantun (?:buat|untuk) ([a-z ]+)/)[1].trim();
-        namaPantun = namaPantun.charAt(0).toUpperCase() + namaPantun.slice(1);
-        return mayaPantunNama(namaPantun);
-      }
-      if (/harga|berapa harganya|beli di mana|checkout|keranjang/.test(t) && mayaFitur.produk) {
-        return mayaFitur.produk.nama + ' harganya ' + mayaFitur.produk.harga + '. ' +
-          (mayaFitur.produk.keunggulan ? mayaFitur.produk.keunggulan + '. ' : '') +
-          'Klik keranjang kuning buat checkout ya, stok terbatas.';
-      }
-      if (/skor|peringkat|leaderboard/.test(t)) {
-        var daftar = Object.keys(mayaFitur.skor).sort(function (a, b) { return mayaFitur.skor[b] - mayaFitur.skor[a]; });
-        return daftar.length
-          ? 'Papan skor kuis: ' + daftar.slice(0, 5).map(function (n) { return n + ' ' + mayaFitur.skor[n]; }).join(', ') + '.'
-          : 'Belum ada skor. Klik Mulai Kuis dulu ya.';
-      }
-
-      mayaIngatan.hitung++;
-      var namaBaru = t.match(/(?:namaku|nama saya|aku| saya)\s+([a-z]{2,20})\b/);
-      if (/(namaku|nama saya)/.test(t) && namaBaru) {
-        mayaIngatan.nama = namaBaru[1].charAt(0).toUpperCase() + namaBaru[1].slice(1);
-        return 'Salam kenal ' + mayaIngatan.nama + '! Namamu aku ingat. Aku Cemong, nemenin ngobrol di sini.';
-      }
-      if (mayaIngatan.nama && user === 'Kamu') user = mayaIngatan.nama;
-      var balasJadwal = mayaJadwalBalas(user, t);
-      if (balasJadwal) return balasJadwal;
-      if (mayaTebakAktif) {
-        var jawaban = mayaTebakAktif; mayaTebakAktif = null;
-        if (/nggak tahu|tidak tahu|nyerah|apa tuh|apa ya/.test(t)) return 'Jawabannya: ' + jawaban;
-        return 'Jawabanmu aku terima ' + user + '. Jawaban Cemong: ' + jawaban;
-      }
-      if (/tebak|kuis/.test(t)) {
-        var tb = mayaPilih(MAYA_TEBAK); mayaTebakAktif = tb[1];
-        return tb[0] + ' Coba jawab, atau bilang nyerah kalau nggak tahu.';
-      }
-      var hit = mayaHitung(t);
-      if (hit && (/hitung|berapa|tambah|kurang|kali|bagi|plus|minus/.test(t))) return hit;
-      if (/hari apa|tanggal berapa|hari ini apa|sekarang hari/.test(t)) return mayaHariTanggal();
-      if (/kamu ingat|ingat namaku|namaku siapa/.test(t))
-        return mayaIngatan.nama ? 'Ingat dong, namamu ' + mayaIngatan.nama + '.' : 'Kamu belum kenalan sama aku. Bilang aja: namaku siapa, nanti aku ingat.';
-      if (/lagi apa|sedang apa|ngapain/.test(t))
-        return 'Lagi nemenin kamu ngobrol ini ' + user + ', sambil goyang ekor. Kamu sendiri lagi apa?';
-      if (/sudah makan|sudah sarapan|sudah mandi|sudah tidur/.test(t))
-        return 'Aku kucing website ' + user + ', makannya data. Kamu sendiri sudah makan belum? Jangan sampai telat.';
-      if (/^(iya|ya|betul|bener|oke|ok|siap|setuju|nah itu)[.! ]*$/.test(t))
-        return mayaIsi(mayaPilih(['Nah kan {user}. Terus, ada cerita apa lagi?','Siap {user}. Lanjut ngobrolnya, aku dengerin.','Mantap {user}. Habis ini mau bahas apa?']), user);
-      if (/^(nggak|tidak|enggak|bukan|belum)[.! ]*$/.test(t))
-        return 'Oh belum ya ' + user + '. Nggak apa-apa, pelan-pelan aja. Mau aku temenin bahas yang lain?';
-
-      // --- Logika ngobrol lugas: ingat konteks, jawab tindak lanjut ---
-      if (/^(kenapa|kok bisa|alasannya apa|mengapa)\??$/.test(t) && mayaIngatan.topikTerakhir) {
-        return 'Karena menurutku itu yang paling masuk akal dari yang barusan kita bahas. Kalau menurutmu gimana, ada alasan lain?';
-      }
-      if (/menurutmu|pendapatmu|gimana menurut|bagus nggak|bagus tidak|setuju nggak/.test(t)) {
-        return mayaIsi(mayaPilih([
-          'Menurutku sih bagus, asal dijalankan pelan-pelan dan konsisten. Kamu sendiri condongnya ke mana?',
-          'Kalau aku yang milih, aku ambil yang paling sederhana dulu, biar cepat jalan. Nanti baru ditingkatkan.',
-          'Pendapatku: jangan buru-buru. Coba dulu versi kecilnya, lihat hasilnya, baru putuskan lanjut atau tidak.'
-        ]), user);
-      }
-      if (/atau/.test(t) && teks.indexOf('?') !== -1) {
-        var pilihan = t.replace(/\?/g, '').split(/\s+atau\s+/);
-        if (pilihan.length === 2) {
-          var a1 = pilihan[0].replace(/^(pilih|mending|lebih baik|bagusan)\s+/, '').trim();
-          var a2 = pilihan[1].trim();
-          if (a1 && a2 && a1.length < 40 && a2.length < 40)
-            return 'Kalau aku, pilih ' + a1 + ' dulu. Alasannya lebih aman buat mulai, yang ' + a2 + ' bisa menyusul kalau sudah jalan. Tapi kalau hatimu lebih sreg ke ' + a2 + ', itu juga nggak salah.';
-        }
-      }
-      if (/maksudnya|artinya apa|jelaskan|jelasin|lebih detail|contohnya|kasih contoh/.test(t)) {
-        return mayaIngatan.topikTerakhir
-          ? 'Maksudku begini: dari yang barusan kamu ceritakan, intinya jangan dipikir terlalu rumit. Ambil satu langkah kecil yang bisa dikerjakan hari ini, kerjakan, baru lanjut ke berikutnya.'
-          : 'Boleh, tapi jelaskan yang mana dulu? Ceritakan sedikit konteksnya, nanti aku uraikan pelan-pelan.';
-      }
-      if (/ulangi|ulang lagi|nggak dengar|tidak dengar|apa tadi/.test(t)) {
-        return mayaIngatan.balasanTerakhir
-          ? 'Tadi aku bilang: ' + mayaIngatan.balasanTerakhir
-          : 'Tadi belum ada yang kubilang. Mau mulai dari mana?';
-      }
-      if (/ringkas|singkatnya|intinya/.test(t)) {
-        return mayaIngatan.topikTerakhir
-          ? 'Intinya: santai, satu langkah kecil dulu, jangan berhenti. Itu saja.'
-          : 'Intinya belum ada topiknya. Cerita dulu sedikit, nanti aku ringkaskan.';
-      }
-      if (/^(terus|lanjut|lalu|habis itu|setelah itu)\??$/.test(t)) {
-        return mayaIngatan.topikTerakhir
-          ? 'Terusnya, kita lihat dulu hasil langkah pertamamu. Kalau jalan, lanjut. Kalau macet, kita cari jalan lain bareng-bareng.'
-          : 'Terusnya terserah kamu, mau bahas apa? Aku ngikut saja.';
-      }
-      if (/beneran|serius|masa sih|yakin/.test(t)) {
-        return 'Beneran. Aku nggak asal ngomong, tapi tetap kamu yang paling tahu keadaanmu. Kalau ragu, kita cek bareng pelan-pelan.';
-      }
-      if (/aku (bingung|ragu|takut|khawatir|stres|stress|pusing mikir)/.test(t)) {
-        return mayaIsi(mayaPilih([
-          'Wajar kok bingung. Coba sebutkan satu hal yang paling bikin kepikiran, kita urai satu-satu, jangan semuanya sekaligus.',
-          'Tarik napas dulu. Masalah besar itu biasanya cuma kumpulan masalah kecil. Yang paling mendesak yang mana?'
-        ]), user);
-      }
-      if (/gimana caranya|cara(nya)? (gimana|bagaimana)|tutorial|langkah/.test(t)) {
-        return 'Caranya mulai dari yang paling gampang dulu: siapkan alatnya, kerjakan langkah pertama, cek hasilnya, baru lanjut. Kamu mau mulai dari bagian mana? Nanti aku pandu satu-satu.';
-      }
-      for (var ti = 0; ti < MAYA_TOPIK.length; ti++) {
-        if (MAYA_TOPIK[ti][0].test(t)) {
-          mayaIngatan.topikTerakhir = t;
-          return mayaIsi(mayaPilih(MAYA_TOPIK[ti][1]), user);
-        }
-      }
-      if (t.indexOf('pantun') !== -1) return mayaPilih(MAYA_PANTUN);
-      if (/bercanda|lelucon|lucu|joke|guyon/.test(t)) return mayaPilih(MAYA_LELUCON);
-      if (/apa kabar|gimana kabar|kabarmu/.test(t))
-        return 'Kabar baik ' + user + ', sehat walafiat. Kamu sendiri gimana, sehat kan?';
-      if (/siapa namamu|nama kamu|namamu siapa|kamu siapa/.test(t))
-        return 'Aku Cemong, kucing agen live-nya Kang Zen, ' + user + '. Tugasku nemenin ngobrol di sini.';
-      if (t.indexOf('jam berapa') !== -1)
-        return 'Sekarang jam ' + mayaJam() + ', ' + user + '.';
-      if (/bisa apa|kamu bisa|fiturnya apa/.test(t))
-        return 'Aku bisa nyapa yang baru masuk, jawab komentar, bikin pantun, bercanda, sama ngucapin makasih kalau ada gift, ' + user + '.';
-      if (/makasih|terima kasih|thanks/.test(t))
-        return 'Sama-sama ' + user + ', santai aja.';
-      if (/dadah|sampai jumpa|pamit|\bbye\b/.test(t))
-        return 'Dadah ' + user + ', makasih sudah mampir. Sampai ketemu di live berikutnya ya.';
-      if (/\b(halo|hai|hello|hei|assalamualaikum|selamat (pagi|siang|sore|malam)|pagi|siang|sore|malam)\b/.test(t))
-        return mayaIsi(mayaPilih(MAYA_SAPAAN), user);
-      if (teks.indexOf('?') !== -1 || /kenapa|bagaimana|gimana|apa itu|kapan|di mana|dimana|siapa|berapa/.test(t))
-        return mayaIsi(mayaPilih(MAYA_UMUM.concat(MAYA_FALLBACK)), user);
-      return mayaIsi(mayaPilih(MAYA_SANTAI.concat(MAYA_FALLBACK)), user);
-    }
-    function mayaBalas(user, teks) {
-      var hasil = mayaNatural(mayaNamaAgen(mayaBalasAsli(user, teks)), user);
-      if (hasil && !/^(ulangi|ulang)/i.test((teks || '').trim())) mayaIngatan.balasanTerakhir = hasil;
-      return hasil;
-    }
-    function mayaSambut(user) {
-      user = (user || 'Kamu').trim() || 'Kamu';
-      if (MAYA_KASAR.test(user)) return null;
-      mayaFitur.setia[user] = (mayaFitur.setia[user] || 0) + 1;
-      mayaSimpanFitur();
-      if (mayaFitur.setia[user] >= 3)
-        return mayaBahasaDaerah(mayaNamaAgen('Eh ' + user + ' datang lagi, penonton setia ini. Senang lihatmu lagi, duduk yang nyaman ya.'));
-      return mayaBahasaDaerah(mayaNamaAgen(mayaIsi(mayaPilih(MAYA_SAMBUTAN), user)));
-    }
-    function mayaTerimaGift(user, gift) {
-      user = (user || 'Kamu').trim() || 'Kamu';
-      if (MAYA_KASAR.test(user)) return null;
-      mayaFitur.giftPapan[user] = (mayaFitur.giftPapan[user] || 0) + 1;
-      mayaSimpanFitur();
-      if (typeof window !== 'undefined' && window.mayaRenderSkor) window.mayaRenderSkor();
-      return mayaBahasaDaerah(mayaNamaAgen(mayaIsi(mayaPilih(MAYA_GIFT), user, gift || 'Mawar')));
-    }
-
-    // Untuk pengujian di luar browser (tidak berpengaruh di Blogger).
-    if (typeof module !== 'undefined' && module.exports) {
-      module.exports = { mayaBalas: mayaBalas, mayaSambut: mayaSambut, mayaTerimaGift: mayaTerimaGift, mayaParseJam: mayaParseJam, mayaJadwal: function(){return mayaJadwal;} };
-    }
-    if (typeof document === 'undefined') return;
-
-    var panggung = document.getElementById('maya-panggung');
-    var subtitle = document.getElementById('maya-subtitle');
-    var panel = document.getElementById('maya-panel');
-    var inputNama = document.getElementById('maya-nama');
-    var inputChat = document.getElementById('maya-chat');
-    var cekSuara = document.getElementById('maya-suara');
-    var tombolDemo = document.getElementById('maya-demo');
-    if (!panggung || !subtitle || !panel) return;
-
-    var timerNgomong = null;
-    var demoJalan = false;
-
-    function mayaTulisBaris(nama, teks, kelas) {
-      var p = document.createElement('p');
-      p.className = 'maya-baris' + (kelas ? ' ' + kelas : '');
-      if (nama) {
-        var b = document.createElement('b');
-        b.textContent = nama + ': ';
-        p.appendChild(b);
-      }
-      p.appendChild(document.createTextNode(teks));
-      panel.appendChild(p);
-      panel.scrollTop = panel.scrollHeight;
-    }
-
-    function mayaBicara(teks) {
-      subtitle.textContent = teks;
-      var cekSub = document.getElementById('maya-subtitle-besar');
-      subtitle.style.fontSize = (cekSub && cekSub.checked) ? '30px' : '';
-      var elEks = document.getElementById('maya-ekspresi');
-      if (elEks) {
-        var tl = teks.toLowerCase();
-        var eks = '\u{1F60A} senang';
-        if (/sedih|galau|menangis|sabar ya/.test(tl)) eks = '\u{1F97A} ikut sedih, menemani';
-        else if (/betul|menang|selamat|hore/.test(tl)) eks = '\u{1F389} gembira';
-        else if (/terima kasih|matur nuwun|hatur nuhun/.test(tl)) eks = '\u{1F970} terharu';
-        else if (/pantun|bercanda|lucu/.test(tl)) eks = '\u{1F602} tertawa';
-        else if (/flash sale|buruan|kehabisan/.test(tl)) eks = '\u{1F525} semangat jualan';
-        elEks.textContent = 'Ekspresi agen: ' + eks;
-      }
-      panggung.classList.add('maya-ngomong');
-      if (timerNgomong) clearTimeout(timerNgomong);
-      if (window.mayaMicJeda) window.mayaMicJeda();  // mic jeda biar agen tidak dengar suaranya sendiri
-      var sudahSelesai = false;
-      var selesai = function () {
-        if (sudahSelesai) return; sudahSelesai = true;
-        panggung.classList.remove('maya-ngomong');
-        if (window.mayaMicLanjut) setTimeout(window.mayaMicLanjut, 350);
-      };
-      var cekSuaraAi = document.getElementById('maya-suara-ai');
-      var keySuaraAi = (document.getElementById('maya-ai-key') || {}).value;
-      if (cekSuara && cekSuara.checked && cekSuaraAi && cekSuaraAi.checked && keySuaraAi) {
-        fetch('https://api.openai.com/v1/audio/speech', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + keySuaraAi },
-          body: JSON.stringify({
-            model: 'tts-1',
-            voice: (document.getElementById('maya-suara-ai-pilihan') || {}).value || 'nova',
-            input: teks.slice(0, 600)
-          })
-        }).then(function (r) {
-          if (!r.ok) throw new Error('suara ai gagal');
-          return r.blob();
-        }).then(function (blob) {
-          var audio = new Audio(URL.createObjectURL(blob));
-          audio.onended = selesai; audio.onerror = selesai;
-          audio.play();
-          timerNgomong = setTimeout(selesai, Math.max(4000, teks.length * 160));
-        }).catch(function () {
-          // Jatuh ke suara browser biasa.
-          if ('speechSynthesis' in window) {
-            var ucapCadangan = new SpeechSynthesisUtterance(teks);
-            ucapCadangan.lang = 'id-ID'; ucapCadangan.onend = selesai;
-            window.speechSynthesis.speak(ucapCadangan);
-          } else selesai();
-        });
-        return;
-      }
-      if (cekSuara && cekSuara.checked && 'speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          // Pilih suara Indonesia paling natural yang tersedia di perangkat.
-          var semuaSuara = window.speechSynthesis.getVoices() || [];
-          var suaraTerbaik = null, skorTerbaik = -1;
-          var pilihanManual = document.getElementById('maya-pilih-suara');
-          for (var i = 0; i < semuaSuara.length; i++) {
-            var sv = semuaSuara[i], skor = 0;
-            var nama = (sv.name || '').toLowerCase(), lang = (sv.lang || '').toLowerCase();
-            if (lang.indexOf('id') === 0) skor += 50;
-            if (nama.indexOf('google') !== -1) skor += 30;      // suara Google paling natural
-            if (nama.indexOf('natural') !== -1) skor += 25;
-            if (nama.indexOf('neural') !== -1) skor += 25;
-            if (nama.indexOf('online') !== -1) skor += 15;
-            if (nama.indexOf('gadis') !== -1 || nama.indexOf('ardi') !== -1) skor += 20; // suara MS Indonesia
-            if (pilihanManual && pilihanManual.value && sv.name === pilihanManual.value) skor += 1000;
-            if (skor > skorTerbaik) { skorTerbaik = skor; suaraTerbaik = sv; }
-          }
-          // Ucapkan per kalimat dengan jeda, biar tidak kayak robot membaca.
-          var kalimat = teks.replace(/\n/g, '. ').split(/(?<=[.!?])\s+/).filter(function (k) { return k.trim(); });
-          if (!kalimat.length) kalimat = [teks];
-          kalimat.forEach(function (kal, idx) {
-            var ucap = new SpeechSynthesisUtterance(kal);
-            ucap.lang = 'id-ID';
-            if (suaraTerbaik && skorTerbaik > 0) ucap.voice = suaraTerbaik;
-            var gaya = (document.getElementById('maya-gaya-suara') || {}).value || 'natural';
-            var gayaMap = { natural: [0.98, 1.05], ceria: [1.05, 1.25], lembut: [0.9, 0.95],
-                            berwibawa: [0.92, 0.75], anak: [1.08, 1.5], cepat: [1.2, 1.1] };
-            var gp = gayaMap[gaya] || gayaMap.natural;
-            ucap.rate = gp[0]; ucap.pitch = gp[1];
-            if (idx === kalimat.length - 1) { ucap.onend = selesai; ucap.onerror = selesai; }
-            window.speechSynthesis.speak(ucap);
-          });
-          timerNgomong = setTimeout(selesai, Math.max(3000, teks.length * 130));
-          return;
-        } catch (e) { /* lanjut ke timer biasa */ }
-      }
-      timerNgomong = setTimeout(selesai, Math.max(1600, teks.length * 55));
-    }
-
-    function mayaReaksi(kelas, lama) {
-      panggung.classList.add(kelas);
-      setTimeout(function () { panggung.classList.remove(kelas); }, lama || 2200);
-    }
-
-    function mayaHujanHati() {
-      for (var i = 0; i < 14; i++) {
-        (function (n) {
-          setTimeout(function () {
-            var h = document.createElement('span');
-            h.className = 'maya-hati';
-            h.textContent = '\u2764';
-            h.style.left = (8 + Math.random() * 84) + '%';
-            h.style.bottom = '18%';
-            panggung.appendChild(h);
-            setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 1900);
-          }, n * 110);
-        })(i);
-      }
-    }
-
-    function mayaTanggapi(user, teks) {
-      // Otak AI opsional: kalau aktif dan ada API key, tanya AI dulu;
-      // gagal apa pun, jatuh ke logika bawaan.
-      var cekAi = document.getElementById('maya-ai-aktif');
-      var keyAi = (document.getElementById('maya-ai-key') || {}).value;
-      if (cekAi && cekAi.checked && keyAi && !/mulai kuis|cek khodam|polling|tebak lagu|cerita|ingatkan|jadwal|hapus jadwal|pantun|ikut$/i.test(teks)) {
-        mayaTulisBaris(user, teks, 'maya-baris-user');
-        fetch('https://api.openai.com/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + keyAi },
-          body: JSON.stringify({
-            model: (document.getElementById('maya-ai-model') || {}).value || 'gpt-4o-mini',
-            messages: [
-              { role: 'system', content: 'Kamu ' + mayaAgen.nama + ', agen live TikTok yang lugas, natural, ' +
-                'ramah, berbahasa Indonesia santai. Jawab singkat 1-3 kalimat seperti ngobrol.' },
-              { role: 'user', content: user + ': ' + teks }
-            ],
-            max_tokens: 220
-          })
-        }).then(function (r) { return r.json(); }).then(function (data) {
-          var jawab = data && data.choices && data.choices[0] && data.choices[0].message.content;
-          if (!jawab) throw new Error('kosong');
-          mayaTulisBaris(mayaAgen.nama, jawab, 'maya-baris-maya');
-          mayaBicara(jawab);
-        }).catch(function () {
-          var cadangan = mayaBalas(user, teks);
-          if (cadangan) { mayaTulisBaris(mayaAgen.nama, cadangan, 'maya-baris-maya'); mayaBicara(cadangan); }
-        });
-        return;
-      }
-      mayaTanggapiBawaan(user, teks);
-    }
-    function mayaTanggapiBawaan(user, teks) {
-      mayaTulisBaris(user, teks, '');
-      var balasan = mayaBalas(user, teks);
-      if (balasan === null) {
-        mayaTulisBaris('', 'Cemong melewatkan komentar itu.', 'maya-baris-sistem');
-        return;
-      }
-      setTimeout(function () {
-        mayaTulisBaris(mayaAgen.nama, balasan, 'maya-baris-maya');
-        mayaBicara(balasan);
-      }, 450);
-    }
-
-    function mayaKirimDariForm() {
-      var user = (inputNama.value || 'Kamu').trim() || 'Kamu';
-      var teks = (inputChat.value || '').trim();
-      if (!teks) { inputChat.focus(); return; }
-      inputChat.value = '';
-      mayaTanggapi(user, teks);
-    }
-
-    document.getElementById('maya-kirim').addEventListener('click', mayaKirimDariForm);
-    inputChat.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter') mayaKirimDariForm();
-    });
-
-    document.getElementById('maya-gift').addEventListener('click', function () {
-      var user = (inputNama.value || 'Kamu').trim() || 'Kamu';
-      var gift = mayaPilih(['Mawar', 'Hati', 'Bintang', 'Kopi', 'Donat']);
-      mayaTulisBaris('', user + ' mengirim gift ' + gift + '.', 'maya-baris-sistem');
-      var balasan = mayaTerimaGift(user, gift);
-      if (balasan) {
-        mayaReaksi('maya-loncat', 2200);
-        mayaHujanHati();
-        mayaTulisBaris(mayaAgen.nama, balasan, 'maya-baris-maya');
-        mayaBicara(balasan);
-      }
-    });
-
-    var namaTamu = ['Rina', 'Budi', 'Sari', 'Dedi', 'Agus', 'Joko', 'Wulan', 'Rudi'];
-    document.getElementById('maya-masuk').addEventListener('click', function () {
-      var user = mayaPilih(namaTamu);
-      mayaTulisBaris('', user + ' baru masuk.', 'maya-baris-sistem');
-      var balasan = mayaSambut(user);
-      if (balasan) {
-        mayaReaksi('maya-lambai', 2200);
-        mayaTulisBaris(mayaAgen.nama, balasan, 'maya-baris-maya');
-        mayaBicara(balasan);
-      }
-    });
-
-    var MAYA_DEMO = [
-      ['masuk', 'Rina', ''],
-      ['chat', 'Rina', 'halo kak, apa kabar?'],
-      ['chat', 'Budi Santoso', 'malam semua, izin gabung ya'],
-      ['chat', 'Sari', 'kak bikin pantun dong'],
-      ['chat', 'Dedi', 'bercanda dong biar nggak ngantuk'],
-      ['gift', 'Rina', 'Mawar'],
-      ['chat', 'Agus', 'agennya bisa apa aja sih?'],
-      ['masuk', 'Wulan', ''],
-      ['chat', 'Wulan', 'siapa namamu?'],
-      ['chat', 'Budi Santoso', 'makasih live-nya seru'],
-      ['chat', 'Joko', 'pantun lagi dong satu'],
-      ['chat', 'Sari', 'dadah kak, pamit dulu ya']
-    ];
-
-
-
-
-
-    // Terapkan nama + karakter agen ke tampilan.
-    function mayaTerapkanAgen(umumkan) {
-      var kar = MAYA_KARAKTER[mayaAgen.karakter] || MAYA_KARAKTER.kucing;
-      var judul = document.getElementById('maya-judul');
-      var sub = document.getElementById('maya-sub');
-      var svg = document.getElementById('maya-kucing');
-      var emoji = document.getElementById('maya-avatar-emoji');
-      if (judul) judul.textContent = mayaAgen.nama + ' si ' + kar.label;
-      if (sub) sub.textContent = 'Agen live-nya Kang Zen — ngobrol pakai suara atau ketik, curhat, pantun, bercanda juga bisa.';
-      document.title = mayaAgen.nama + ' Si ' + kar.label + ' - Agen Live Kang Zen';
-      if (svg && emoji) {
-        if (mayaAgen.karakter === 'kucing') { svg.style.display = ''; emoji.style.display = 'none'; }
-        else { svg.style.display = 'none'; emoji.style.display = 'block'; emoji.textContent = kar.emoji; }
-      }
-      var inputAgen = document.getElementById('maya-nama-agen');
-      var pilihKar = document.getElementById('maya-karakter');
-      if (inputAgen) inputAgen.value = mayaAgen.nama;
-      if (pilihKar) pilihKar.value = mayaAgen.karakter;
-      if (window.mayaRenderJadwal) window.mayaRenderJadwal();
-      if (umumkan) {
-        var sapa = 'Halo, sekarang namaku ' + mayaAgen.nama + ', ' + kar.label.toLowerCase() + ' agen live-nya Kang Zen. Panggil aku ' + mayaAgen.nama + ' ya!';
-        mayaTulisBaris(mayaAgen.nama, sapa, 'maya-baris-maya');
-        mayaBicara(sapa);
-      }
-    }
-    var tombolSimpanAgen = document.getElementById('maya-simpan-agen');
-    if (tombolSimpanAgen) {
-      tombolSimpanAgen.addEventListener('click', function () {
-        var namaBaru = (document.getElementById('maya-nama-agen').value || '').trim();
-        if (!namaBaru) { alert('Nama agennya diisi dulu ya.'); return; }
-        if (MAYA_KASAR.test(namaBaru)) { alert('Nama itu tidak bisa dipakai, pilih nama lain ya.'); return; }
-        mayaAgen.nama = namaBaru.charAt(0).toUpperCase() + namaBaru.slice(1);
-        mayaAgen.karakter = document.getElementById('maya-karakter').value;
-        try { localStorage.setItem('cemong-agen', JSON.stringify(mayaAgen)); } catch (e) {}
-        mayaTerapkanAgen(true);
-      });
-    }
-    mayaTerapkanAgen(false);
-
-    // Isi pilihan suara dari yang tersedia di perangkat pengunjung.
-    (function () {
-      var sel = document.getElementById('maya-pilih-suara');
-      if (!sel || !('speechSynthesis' in window)) return;
-      function isiPilihan() {
-        var daftar = (window.speechSynthesis.getVoices() || []).filter(function (v) {
-          return (v.lang || '').toLowerCase().indexOf('id') === 0;
-        });
-        var terpilih = sel.value;
-        sel.innerHTML = '<option value="">Suara otomatis (paling natural)</option>';
-        daftar.forEach(function (v) {
-          var o = document.createElement('option');
-          o.value = v.name; o.textContent = v.name;
-          sel.appendChild(o);
-        });
-        sel.value = terpilih;
-      }
-      isiPilihan();
-      if (window.speechSynthesis.onvoiceschanged !== undefined) {
-        window.speechSynthesis.onvoiceschanged = isiPilihan;
-      }
-      sel.addEventListener('change', function () {
-        if (cekSuara) cekSuara.checked = true;
-        mayaBicara('Halo, ini suara ' + mayaAgen.nama + '. Gimana, sudah enak didengar belum?');
-      });
-    })();
-
-    // Panel jadwal + pengingat otomatis pas jamnya tiba.
-    var panelJadwal = document.getElementById('maya-jadwal');
-    window.mayaRenderJadwal = function () {
-      if (!panelJadwal) return;
-      if (!mayaJadwal.length) {
-        panelJadwal.innerHTML = '<p class="maya-baris maya-baris-sistem">Jadwal agen: belum ada. Bilang aja &ldquo;ingatkan aku jam 7 malam buat live&rdquo;.</p>';
-        return;
-      }
-      var html = '<p class="maya-baris"><b>Jadwal ' + mayaAgen.nama + ':</b></p>';
-      mayaJadwal.slice().sort(function (a, b) { return (a.jam * 60 + a.menit) - (b.jam * 60 + b.menit); })
-        .forEach(function (j) {
-          html += '<p class="maya-baris">&#9200; ' + mayaFormatJam(j.jam, j.menit) + ' &mdash; ' +
-            String(j.kegiatan).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>';
-        });
-      panelJadwal.innerHTML = html;
-    };
-    mayaRenderJadwal();
-    setInterval(function () {
-      var d = new Date();
-      var kunci = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate() + ' ' + mayaFormatJam(d.getHours(), d.getMinutes());
-      mayaJadwal.forEach(function (j) {
-        if (j.jam === d.getHours() && j.menit === d.getMinutes() && j.diingatkan !== kunci) {
-          j.diingatkan = kunci; mayaSimpanJadwal();
-          var pesan = 'Pengingat dari ' + mayaAgen.nama + ': sekarang jam ' + mayaFormatJam(j.jam, j.menit) + ', waktunya ' + j.kegiatan + '. Semangat ya!';
-          mayaTulisBaris(mayaAgen.nama, pesan, 'maya-baris-maya');
-          mayaReaksi('maya-lambai', 2200);
-          mayaBicara(pesan);
-        }
-      });
-    }, 15000);
-
-    // Ngobrol pakai suara TERUS-MENERUS: klik sekali, mic aktif terus sampai
-    // user klik Berhenti. Agen menjawab sendiri begitu user selesai bicara
-    // (diam sebentar), tanpa user klik apa pun. Saat agen bicara, mic jeda
-    // sebentar biar tidak menangkap suara agen sendiri, lalu lanjut dengar.
-    var tombolMic = document.getElementById('maya-mic');
-    var PengenalSuara = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (tombolMic) {
-      if (!PengenalSuara) {
-        tombolMic.textContent = 'Mic tidak didukung browser ini, pakai Chrome ya';
-        tombolMic.disabled = true;
-      } else {
-        var pengenal = new PengenalSuara();
-        pengenal.lang = 'id-ID';
-        pengenal.continuous = true;       // dengar terus, tidak berhenti tiap kalimat
-        pengenal.interimResults = true;   // tampilkan kata sementara saat user bicara
-        pengenal.maxAlternatives = 1;
-        var micAktif = false;       // user sudah klik Mulai dan belum klik Berhenti
-        var micJalan = false;       // pengenal sedang benar-benar mendengar
-        var agenBicara = false;     // agen sedang menjawab, mic dijeda
-        var teksTerakhir = '';
-        var waktuTerakhir = 0;
-
-        function micTampilan() {
-          if (micAktif) {
-            tombolMic.classList.add('maya-mic-dengar');
-            tombolMic.innerHTML = agenBicara
-              ? '&#128308; ' + mayaAgen.nama + ' lagi jawab... (klik buat Berhenti Ngobrol)'
-              : '&#128308; Mic aktif terus, bicara aja... (klik buat Berhenti Ngobrol)';
-          } else {
-            tombolMic.classList.remove('maya-mic-dengar');
-            tombolMic.innerHTML = '&#127908; Mulai Ngobrol Suara (Mic Selalu Aktif)';
-          }
-        }
-        function micMulaiDengar() {
-          if (!micAktif || agenBicara || micJalan) return;
-          try { pengenal.start(); } catch (e) { /* sudah jalan */ }
-        }
-        window.mayaMicJeda = function () {
-          agenBicara = true; micTampilan();
-          if (micJalan) { try { pengenal.stop(); } catch (e) {} }
-        };
-        window.mayaMicLanjut = function () {
-          agenBicara = false; micTampilan(); micMulaiDengar();
-        };
-
-        tombolMic.addEventListener('click', function () {
-          if (micAktif) {
-            micAktif = false;
-            try { pengenal.stop(); } catch (e) {}
-            micTampilan();
-            subtitle.textContent = 'Mic berhenti. Klik Mulai Ngobrol Suara kalau mau lanjut ngobrol sama ' + mayaAgen.nama + '.';
-            return;
-          }
-          micAktif = true;
-          if (cekSuara) cekSuara.checked = true;
-          micTampilan();
-          subtitle.textContent = 'Mic aktif terus. Bicara aja, ' + ((inputNama.value || 'Kamu').trim() || 'Kamu') +
-            ', nanti ' + mayaAgen.nama + ' jawab sendiri begitu kamu diam sebentar.';
-          micMulaiDengar();
-        });
-
-        pengenal.onstart = function () { micJalan = true; micTampilan(); };
-        pengenal.onresult = function (ev) {
-          if (agenBicara) return;
-          var sementara = '';
-          for (var i = ev.resultIndex; i < ev.results.length; i++) {
-            var hasil = ev.results[i][0].transcript.trim();
-            if (ev.results[i].isFinal) {
-              // User selesai satu kalimat: langsung jawab, mic tetap aktif.
-              var sekarang = Date.now();
-              if (hasil && !(hasil === teksTerakhir && sekarang - waktuTerakhir < 3000)) {
-                teksTerakhir = hasil; waktuTerakhir = sekarang;
-                var user = (inputNama.value || 'Kamu').trim() || 'Kamu';
-                mayaTanggapi(user, hasil);
-              }
-            } else if (hasil) {
-              sementara = hasil;
-            }
-          }
-          if (sementara && !agenBicara) subtitle.textContent = 'Kamu: ' + sementara + '...';
-        };
-        pengenal.onerror = function (ev) {
-          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-            micAktif = false; micTampilan();
-            var pesanIzin = 'Izin mikrofon ditolak. Izinkan dulu di browser, lalu klik Mulai Ngobrol Suara lagi.';
-            mayaTulisBaris('', pesanIzin, 'maya-baris-sistem');
-            subtitle.textContent = pesanIzin;
-          }
-          // error lain (no-speech, network, aborted): diam saja, onend akan menyalakan lagi.
-        };
-        pengenal.onend = function () {
-          micJalan = false;
-          // Browser kadang mematikan sendiri saat lama diam: nyalakan lagi
-          // selama user belum klik Berhenti dan agen tidak sedang bicara.
-          if (micAktif && !agenBicara) setTimeout(micMulaiDengar, 300);
-          micTampilan();
-        };
-      }
-    }
-
-
-    // --- Fitur Live: bahasa, kuis, skor, jam live, mode jualan ---
-    window.mayaRenderSkor = function () {
-      var el = document.getElementById('maya-skor'); if (!el) return;
-      var sk = Object.keys(mayaFitur.skor).sort(function (a, b) { return mayaFitur.skor[b] - mayaFitur.skor[a]; });
-      var gf = Object.keys(mayaFitur.giftPapan).sort(function (a, b) { return mayaFitur.giftPapan[b] - mayaFitur.giftPapan[a]; });
-      el.textContent = 'Skor kuis: ' + (sk.length ? sk.slice(0, 5).map(function (n) { return n + ' ' + mayaFitur.skor[n]; }).join(', ') : 'belum ada') +
-        '. Papan gift: ' + (gf.length ? gf.slice(0, 5).map(function (n) { return n + ' ' + mayaFitur.giftPapan[n] + 'x'; }).join(', ') : 'belum ada') + '.';
-    };
-    function mayaRenderCountdown() {
-      var el = document.getElementById('maya-countdown'); if (!el) return;
-      if (!mayaFitur.jamLive) { el.textContent = 'Jam live belum diatur.'; return; }
-      var bagian = mayaFitur.jamLive.split(':');
-      var target = new Date(); target.setHours(+bagian[0], +bagian[1], 0, 0);
-      var selisih = target - new Date();
-      if (selisih <= 0) { el.textContent = 'Live hari ini jam ' + mayaFitur.jamLive + ' sudah lewat / sedang berlangsung. Sampai jumpa di live berikutnya ya!'; return; }
-      var jam = Math.floor(selisih / 3600000), menit = Math.floor(selisih % 3600000 / 60000);
-      el.textContent = 'Live berikutnya hari ini jam ' + mayaFitur.jamLive + ' — mulai dalam ' + jam + ' jam ' + menit + ' menit lagi.';
-    }
-    (function () {
-      var pilihBahasa = document.getElementById('maya-bahasa');
-      if (pilihBahasa) {
-        pilihBahasa.value = mayaFitur.bahasa;
-        pilihBahasa.addEventListener('change', function () {
-          mayaFitur.bahasa = pilihBahasa.value; mayaSimpanFitur();
-          var sapaB = mayaBahasaDaerah('Halo, terima kasih sudah mampir. Apa kabar hari ini?');
-          mayaTulisBaris(mayaAgen.nama, sapaB, 'maya-baris-maya'); mayaBicara(sapaB);
-        });
-      }
-      var tombolKuis = document.getElementById('maya-kuis');
-      if (tombolKuis) tombolKuis.addEventListener('click', function () {
-        var user = (inputNama.value || 'Kamu').trim() || 'Kamu';
-        mayaTanggapi(user, 'mulai kuis');
-      });
-      var tombolLive = document.getElementById('maya-simpan-live');
-      if (tombolLive) tombolLive.addEventListener('click', function () {
-        mayaFitur.jamLive = document.getElementById('maya-jam-live').value;
-        mayaSimpanFitur(); mayaRenderCountdown();
-        var pesan = 'Jam live disimpan: ' + mayaFitur.jamLive + '. Hitung mundurnya tampil di panel Fitur Live ya.';
-        mayaTulisBaris(mayaAgen.nama, pesan, 'maya-baris-maya'); mayaBicara(pesan);
-      });
-      if (mayaFitur.jamLive) document.getElementById('maya-jam-live').value = mayaFitur.jamLive;
-      if (mayaFitur.produk) {
-        document.getElementById('maya-produk').value = mayaFitur.produk.nama || '';
-        document.getElementById('maya-harga').value = mayaFitur.produk.harga || '';
-        document.getElementById('maya-keunggulan').value = mayaFitur.produk.keunggulan || '';
-      }
-      function mayaPromosi() {
-        var nama = document.getElementById('maya-produk').value.trim();
-        var harga = document.getElementById('maya-harga').value.trim();
-        var unggul = document.getElementById('maya-keunggulan').value.trim();
-        if (!nama || !harga) { alert('Isi nama produk dan harganya dulu ya.'); return; }
-        mayaFitur.produk = { nama: nama, harga: harga, keunggulan: unggul };
-        mayaSimpanFitur();
-        var teksPromo = 'Perhatian semuanya! Ada ' + nama + ' cuma ' + harga + '. ' +
-          (unggul ? unggul + '. ' : '') + 'Klik keranjang kuning sekarang sebelum kehabisan ya!';
-        mayaTulisBaris(mayaAgen.nama, teksPromo, 'maya-baris-maya'); mayaBicara(teksPromo);
-      }
-      var tombolPromo = document.getElementById('maya-promosi');
-      if (tombolPromo) tombolPromo.addEventListener('click', mayaPromosi);
-      setInterval(function () {
-        var cek = document.getElementById('maya-promosi-otomatis');
-        if (cek && cek.checked && mayaFitur.produk) mayaPromosi();
-      }, 180000);
-      mayaRenderCountdown();
-      setInterval(mayaRenderCountdown, 60000);
-      window.mayaRenderSkor();
-    })();
-
-
-    // --- Gelombang 2: hiburan, flash sale, katalog, tema, efek suara, laporan ---
-    function mayaEfekSuara(nada) {
-      try {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        var ctx = mayaEfekSuara.ctx || (mayaEfekSuara.ctx = new AC());
-        nada.forEach(function (f, i) {
-          var o = ctx.createOscillator(), g = ctx.createGain();
-          o.frequency.value = f; o.type = 'sine';
-          g.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.18);
-          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.35);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(ctx.currentTime + i * 0.18); o.stop(ctx.currentTime + i * 0.18 + 0.4);
-        });
-      } catch (e) {}
-    }
-    window.mayaEfekSuara = mayaEfekSuara;
-    (function () {
-      function namaUser() { return (inputNama.value || 'Kamu').trim() || 'Kamu'; }
-      function klik(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); }
-      klik('maya-khodam', function () { mayaEfekSuara([660, 880]); mayaTanggapi(namaUser(), 'cek khodam'); });
-      klik('maya-polling', function () { mayaTanggapi(namaUser(), 'mulai polling kopi atau teh'); });
-      klik('maya-tebaklagu', function () { mayaTanggapi(namaUser(), 'tebak lagu'); });
-      klik('maya-cerita', function () { mayaTanggapi(namaUser(), 'cerita bersambung'); });
-      klik('maya-jingle', function () {
-        mayaEfekSuara([523, 659, 784, 1047]);
-        var sapaJ = 'Selamat datang di live ' + mayaAgen.nama + '! Siap-siap, kita mulai seru-seruan ya!';
-        mayaTulisBaris(mayaAgen.nama, sapaJ, 'maya-baris-maya'); mayaBicara(sapaJ);
-      });
-      klik('maya-duo', function () {
-        var dialog = [
-          [mayaAgen.nama, 'Halo semuanya, hari ini aku ditemani Momo si anjing.'],
-          ['Momo', 'Guk guk! Halo, aku Momo. Yang baru masuk jangan lupa sapa kami ya.'],
-          [mayaAgen.nama, 'Momo, menurutmu penonton hari ini semangat nggak?'],
-          ['Momo', 'Semangat banget! Apalagi kalau ada yang kirim gift, hehe.'],
-          [mayaAgen.nama, 'Tuh dengar sendiri. Ayo ramaikan live ini bareng-bareng!']
-        ];
-        dialog.forEach(function (d, i) {
-          setTimeout(function () {
-            mayaTulisBaris(d[0], d[1], 'maya-baris-maya');
-            mayaBicara(d[1]);
-          }, i * 4200);
-        });
-      });
-      var timerFlash = null;
-      klik('maya-flash', function () {
-        var menit = Math.max(1, Math.min(60, +document.getElementById('maya-flash-menit').value || 5));
-        mayaG2.flashSelesai = Date.now() + menit * 60000;
-        var status = document.getElementById('maya-flash-status');
-        var mulai = 'Flash sale dimulai! Promo berakhir dalam ' + menit + ' menit. Buruan checkout sebelum kehabisan!';
-        mayaEfekSuara([880, 880, 1175]);
-        mayaTulisBaris(mayaAgen.nama, mulai, 'maya-baris-maya'); mayaBicara(mulai);
-        if (timerFlash) clearInterval(timerFlash);
-        timerFlash = setInterval(function () {
-          var sisa = mayaG2.flashSelesai - Date.now();
-          if (sisa <= 0) {
-            clearInterval(timerFlash);
-            status.textContent = 'Flash sale selesai.';
-            var akhir = 'Flash sale selesai! Terima kasih yang sudah checkout, yang belum tunggu promo berikutnya ya.';
-            mayaTulisBaris(mayaAgen.nama, akhir, 'maya-baris-maya'); mayaBicara(akhir);
-            return;
-          }
-          var m = Math.floor(sisa / 60000), dtk = Math.floor(sisa % 60000 / 1000);
-          status.textContent = 'Flash sale berjalan: sisa ' + m + ' menit ' + dtk + ' detik.';
-          if (dtk === 0 && m > 0 && m <= 3) mayaBicara('Flash sale sisa ' + m + ' menit lagi, buruan checkout ya!');
-        }, 1000);
-      });
-      klik('maya-simpan-katakunci', function () {
-        mayaG2.kataKunci = document.getElementById('maya-katakunci').value.trim();
-        mayaSimpanG2();
-        mayaTulisBaris('', 'Kata kunci hadiah disimpan: ' + (mayaG2.kataKunci || '(kosong)') +
-          '. Penonton yang mengetik kata itu dapat bonus 5 poin.', 'maya-baris-sistem');
-      });
-      klik('maya-simpan-katalog', function () {
-        var isi = document.getElementById('maya-katalog').value;
-        mayaG2.katalog = {};
-        isi.split(',').forEach(function (bagian) {
-          var kv = bagian.split('|');
-          if (kv.length === 2 && kv[0].trim()) mayaG2.katalog[kv[0].trim()] = kv[1].replace(/[^\d]/g, '');
-        });
-        mayaSimpanG2();
-        mayaTulisBaris('', 'Katalog disimpan: ' + Object.keys(mayaG2.katalog).join(', ') +
-          '. Penonton tanya harga produknya, agen jawab sendiri.', 'maya-baris-sistem');
-      });
-      klik('maya-simpan-terlarang', function () {
-        mayaG2.terlarang = document.getElementById('maya-terlarang').value
-          .split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
-        mayaSimpanG2();
-        mayaTulisBaris('', 'Kata terlarang disimpan (' + mayaG2.terlarang.length +
-          ' kata). Komentar berisi kata itu tidak akan dibacakan.', 'maya-baris-sistem');
-      });
-      var temaMap = {
-        ceria: 'linear-gradient(160deg,#fff7ed,#ffedd5)',
-        malam: 'linear-gradient(160deg,#1e1b4b,#312e81)',
-        neon: 'linear-gradient(160deg,#0f172a,#701a75)',
-        pastel: 'linear-gradient(160deg,#fdf2f8,#e0f2fe)',
-        ramadhan: 'linear-gradient(160deg,#052e16,#14532d)'
-      };
-      function mayaTerapkanTema() {
-        var kotak = document.querySelector('.maya-kotak');
-        if (kotak) kotak.style.background = temaMap[mayaG2.tema] || temaMap.ceria;
-        var pilih = document.getElementById('maya-tema');
-        if (pilih) pilih.value = mayaG2.tema;
-      }
-      var pilihTema = document.getElementById('maya-tema');
-      if (pilihTema) pilihTema.addEventListener('change', function () {
-        mayaG2.tema = pilihTema.value; mayaSimpanG2(); mayaTerapkanTema();
-      });
-      mayaTerapkanTema();
-      klik('maya-laporan', function () {
-        function papan(obj) {
-          var k = Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; });
-          return k.length ? k.slice(0, 5).map(function (n) { return n + ' (' + obj[n] + ')'; }).join(', ') : '-';
-        }
-        var laporan = 'LAPORAN AKHIR LIVE ' + mayaAgen.nama + '\n' +
-          'Tanggal: ' + new Date().toLocaleString('id-ID') + '\n' +
-          'Skor kuis teratas: ' + papan(mayaFitur.skor) + '\n' +
-          'Gift terbanyak: ' + papan(mayaFitur.giftPapan) + '\n' +
-          'Penonton paling setia: ' + papan(mayaFitur.setia) + '\n' +
-          'Produk terakhir: ' + (mayaFitur.produk ? mayaFitur.produk.nama + ' ' + mayaFitur.produk.harga : '-') + '\n';
-        mayaTulisBaris('', laporan, 'maya-baris-sistem');
-        try {
-          var blob = new Blob([laporan], { type: 'text/plain' });
-          var a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'laporan-live-' + mayaAgen.nama + '.txt';
-          a.click();
-        } catch (e) {}
-        mayaBicara('Laporan akhir live sudah dibuat dan diunduh. Terima kasih semuanya, sampai jumpa di live berikutnya!');
-      });
-      if (mayaG2.kataKunci) document.getElementById('maya-katakunci').value = mayaG2.kataKunci;
-      if (mayaG2.terlarang.length) document.getElementById('maya-terlarang').value = mayaG2.terlarang.join(', ');
-      var isiKatalog = Object.keys(mayaG2.katalog).map(function (n) { return n + '|' + mayaG2.katalog[n]; }).join(', ');
-      if (isiKatalog) document.getElementById('maya-katalog').value = isiKatalog;
-    })();
-
-
-    // --- Gelombang 3: giveaway, target gift, lelang, FAQ, template, dll ---
-    (function () {
-      function namaUser() { return (inputNama.value || 'Kamu').trim() || 'Kamu'; }
-      function klik(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); }
-      function umumkan(teks) { mayaTulisBaris(mayaAgen.nama, teks, 'maya-baris-maya'); mayaBicara(teks); }
-
-      klik('maya-giveaway-mulai', function () {
-        mayaG3.giveaway = [];
-        document.getElementById('maya-giveaway-status').textContent = 'Giveaway jalan! Penonton ketik IKUT.';
-        umumkan('Giveaway dimulai! Ketik IKUT di komentar buat gabung undian. Hadiahnya buat satu pemenang beruntung!');
-      });
-      klik('maya-giveaway-undi', function () {
-        if (!mayaG3.giveaway || !mayaG3.giveaway.length) { alert('Belum ada peserta giveaway.'); return; }
-        var pemenang = mayaG3.giveaway[Math.floor(Math.random() * mayaG3.giveaway.length)];
-        document.getElementById('maya-giveaway-status').textContent =
-          'Pemenang giveaway: ' + pemenang + ' dari ' + mayaG3.giveaway.length + ' peserta.';
-        mayaG3.giveaway = null;
-        if (window.mayaEfekSuara) window.mayaEfekSuara([784, 988, 1175, 1568]);
-        umumkan('Selamat! Pemenang giveaway kali ini adalah ' + pemenang + '! Hubungi host buat klaim hadiahnya ya!');
-      });
-
-      function renderTarget() {
-        var st = document.getElementById('maya-target-status');
-        var bar = document.getElementById('maya-target-bar');
-        if (!mayaG3.targetGift) { st.textContent = 'Target gift belum diatur.'; bar.style.width = '0%'; return; }
-        var persen = Math.min(100, Math.round(mayaG3.giftMasuk / mayaG3.targetGift * 100));
-        st.textContent = 'Target gift: ' + mayaG3.giftMasuk + ' dari ' + mayaG3.targetGift + ' (' + persen + '%).';
-        bar.style.width = persen + '%';
-      }
-      klik('maya-simpan-target', function () {
-        mayaG3.targetGift = Math.max(1, +document.getElementById('maya-target-gift').value || 100);
-        mayaSimpanG3(); renderTarget();
-        umumkan('Target gift hari ini ' + mayaG3.targetGift + ' gift. Ayo bantu capai bareng-bareng!');
-      });
-      klik('maya-tambah-gift', function () {
-        mayaG3.giftMasuk++; mayaSimpanG3(); renderTarget();
-        if (mayaG3.targetGift && mayaG3.giftMasuk === mayaG3.targetGift) {
-          if (window.mayaEfekSuara) window.mayaEfekSuara([784, 988, 1175, 1568]);
-          umumkan('Target gift tercapai! Terima kasih semuanya, kalian luar biasa!');
-        } else if (mayaG3.targetGift && mayaG3.giftMasuk % 10 === 0) {
-          umumkan('Gift sudah ' + mayaG3.giftMasuk + ' dari target ' + mayaG3.targetGift + '. Sedikit lagi, semangat!');
-        }
-      });
-      if (mayaG3.targetGift) document.getElementById('maya-target-gift').value = mayaG3.targetGift;
-      renderTarget();
-
-      klik('maya-follow', function () { mayaTanggapi(namaUser(), 'aku sudah follow'); });
-      klik('maya-share', function () { mayaTanggapi(namaUser(), 'aku sudah share'); });
-
-      var pilihTemplate = document.getElementById('maya-template');
-      if (pilihTemplate) {
-        pilihTemplate.value = mayaG3.template;
-        pilihTemplate.addEventListener('change', function () {
-          mayaG3.template = pilihTemplate.value; mayaSimpanG3();
-          umumkan(MAYA_TEMPLATE[mayaG3.template] || MAYA_TEMPLATE.umum);
-        });
-      }
-
-      window.mayaRenderLelang = function () {
-        var st = document.getElementById('maya-lelang-status');
-        if (!mayaG3.lelang) { st.textContent = 'Lelang belum jalan. Penonton tawar dengan ketik angka.'; return; }
-        st.textContent = 'Lelang ' + mayaG3.lelang.produk + ': tertinggi Rp' +
-          mayaG3.lelang.tertinggi.toLocaleString('id-ID') +
-          (mayaG3.lelang.penawar ? ' oleh ' + mayaG3.lelang.penawar : ' (harga awal)') + '.';
-      };
-      klik('maya-lelang-mulai', function () {
-        var produk = document.getElementById('maya-lelang-produk').value.trim();
-        var awal = +document.getElementById('maya-lelang-awal').value || 0;
-        if (!produk || !awal) { alert('Isi produk lelang dan harga awalnya dulu ya.'); return; }
-        mayaG3.lelang = { produk: produk, tertinggi: awal, penawar: '' };
-        window.mayaRenderLelang();
-        umumkan('Lelang dimulai! ' + produk + ' dibuka dari Rp' + awal.toLocaleString('id-ID') +
-          '. Tawar dengan ketik angka di komentar ya!');
-      });
-      klik('maya-lelang-tutup', function () {
-        if (!mayaG3.lelang) { alert('Lelang belum jalan.'); return; }
-        var l = mayaG3.lelang; mayaG3.lelang = null; window.mayaRenderLelang();
-        umumkan(l.penawar
-          ? 'Lelang ditutup! ' + l.produk + ' dimenangkan ' + l.penawar + ' dengan Rp' +
-            l.tertinggi.toLocaleString('id-ID') + '. Selamat!'
-          : 'Lelang ditutup, belum ada penawar buat ' + l.produk + '.');
-      });
-
-      klik('maya-simpan-faq', function () {
-        mayaG3.faq = {};
-        document.getElementById('maya-faq').value.split(',').forEach(function (bagian) {
-          var kv = bagian.split('=');
-          if (kv.length === 2 && kv[0].trim()) mayaG3.faq[kv[0].trim()] = kv[1].trim();
-        });
-        mayaSimpanG3();
-        mayaTulisBaris('', 'FAQ disimpan: ' + Object.keys(mayaG3.faq).join(', ') +
-          '. Penonton tanya soal itu, agen jawab sendiri.', 'maya-baris-sistem');
-      });
-      var isiFaq = Object.keys(mayaG3.faq).map(function (k) { return k + '=' + mayaG3.faq[k]; }).join(', ');
-      if (isiFaq) document.getElementById('maya-faq').value = isiFaq;
-
-      // Musik latar lembut dari nada berulang (tanpa file eksternal).
-      var musikTimer = null;
-      klik('maya-musik', function () {
-        var tombol = document.getElementById('maya-musik');
-        if (musikTimer) { clearInterval(musikTimer); musikTimer = null; tombol.innerHTML = '&#127925; Musik Latar: Mati'; return; }
-        var nada = [392, 440, 494, 587, 494, 440], idx = 0;
-        musikTimer = setInterval(function () {
-          if (window.mayaEfekSuara) window.mayaEfekSuara([nada[idx++ % nada.length]]);
-        }, 900);
-        tombol.innerHTML = '&#127925; Musik Latar: Hidup';
-      });
-
-      // Rekam sapaan suara host sendiri.
-      var rekamanUrl = null, perekam = null, potongan = [];
-      klik('maya-rekam', function () {
-        var tombol = document.getElementById('maya-rekam');
-        if (perekam && perekam.state === 'recording') { perekam.stop(); return; }
-        if (!navigator.mediaDevices || !window.MediaRecorder) {
-          alert('Browser ini tidak mendukung perekaman. Pakai Chrome ya.'); return;
-        }
-        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-          potongan = [];
-          perekam = new MediaRecorder(stream);
-          perekam.ondataavailable = function (e) { potongan.push(e.data); };
-          perekam.onstop = function () {
-            stream.getTracks().forEach(function (tr) { tr.stop(); });
-            rekamanUrl = URL.createObjectURL(new Blob(potongan, { type: 'audio/webm' }));
-            document.getElementById('maya-putar-rekaman').disabled = false;
-            tombol.innerHTML = '&#127908; Rekam Sapaan Host';
-            mayaTulisBaris('', 'Sapaan host terekam. Klik Putar Sapaan Host buat memutarnya.', 'maya-baris-sistem');
-          };
-          perekam.start();
-          tombol.innerHTML = '&#128308; Berhenti Rekam';
-        }).catch(function () { alert('Izin mikrofon ditolak.'); });
-      });
-      klik('maya-putar-rekaman', function () {
-        if (rekamanUrl) new Audio(rekamanUrl).play();
-      });
-
-      klik('maya-layar-penuh', function () {
-        var kotak = document.querySelector('.maya-kotak');
-        if (document.fullscreenElement) document.exitFullscreen();
-        else if (kotak && kotak.requestFullscreen) kotak.requestFullscreen();
-      });
-
-      var promptInstall = null;
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault(); promptInstall = e;
-      });
-      klik('maya-install', function () {
-        if (promptInstall) { promptInstall.prompt(); }
-        else alert('Di Chrome HP: ketuk menu titik tiga, lalu "Tambahkan ke Layar Utama". Ikon Cemong muncul seperti aplikasi.');
-      });
-
-      function renderPremium() {
-        document.getElementById('maya-premium-status').textContent =
-          'Status: ' + (mayaG3.premium ? 'Premium aktif' : 'Gratis');
-      }
-      klik('maya-aktivasi', function () {
-        var kode = document.getElementById('maya-kode-premium').value;
-        if (mayaKodeValid(kode)) {
-          mayaG3.premium = true; mayaSimpanG3(); renderPremium();
-          umumkan('Kode diterima! Cemong Premium aktif. Semua fitur terbuka, selamat memakai!');
-        } else {
-          alert('Kode aktivasi tidak valid. Periksa lagi kodenya ya.');
-        }
-      });
-      renderPremium();
-
-      var jamList = Object.keys(mayaG3.jamRamai).sort(function (a, b) {
-        return mayaG3.jamRamai[b] - mayaG3.jamRamai[a]; });
-      if (jamList.length) {
-        document.getElementById('maya-statistik').textContent =
-          'Statistik jam ramai: paling aktif jam ' + jamList[0] + ':00 (' +
-          mayaG3.jamRamai[jamList[0]] + ' interaksi). Coba live di jam itu ya.';
-      }
-    })();
-
-
-    // --- Gelombang 4: roda, subtitle, momen, jembatan, admin ---
-    (function () {
-      function klik(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); }
-      function umumkan(teks) { mayaTulisBaris(mayaAgen.nama, teks, 'maya-baris-maya'); mayaBicara(teks); }
-
-      var hadiah = ['10 Poin','Pantun Spesial','Cek Khodam','Zonk, Coba Lagi','20 Poin','Request Lagu','Hadiah Misteri','5 Poin'];
-      var warnaRoda = ['#f97316','#7c3aed','#059669','#dc2626','#2563eb','#db2777','#ca8a04','#0891b2'];
-      var sudutRoda = 0;
-      function gambarRoda() {
-        var cv = document.getElementById('maya-roda'); if (!cv) return;
-        var ctx = cv.getContext('2d');
-        var cx = 130, cy = 130, r = 122;
-        ctx.clearRect(0, 0, 260, 260);
-        for (var i = 0; i < hadiah.length; i++) {
-          var a1 = sudutRoda + i * Math.PI / 4, a2 = a1 + Math.PI / 4;
-          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a1, a2); ctx.closePath();
-          ctx.fillStyle = warnaRoda[i]; ctx.fill();
-          ctx.save(); ctx.translate(cx, cy); ctx.rotate(a1 + Math.PI / 8);
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
-          ctx.fillText(hadiah[i], r - 8, 4); ctx.restore();
-        }
-        ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2);
-        ctx.fillStyle = '#fff7ed'; ctx.fill();
-        ctx.fillStyle = '#9a3412'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(mayaAgen.nama, cx, cy + 4);
-        ctx.beginPath(); ctx.moveTo(cx - 10, 2); ctx.lineTo(cx + 10, 2); ctx.lineTo(cx, 22);
-        ctx.closePath(); ctx.fillStyle = '#431407'; ctx.fill();
-      }
-      gambarRoda();
-      var rodaJalan = false;
-      klik('maya-putar-roda', function () {
-        if (rodaJalan) return; rodaJalan = true;
-        var putaran = Math.PI * 2 * (5 + Math.random() * 3);
-        var awal = sudutRoda, mulai = Date.now(), durasi = 4200;
-        (function animasi() {
-          var t = Math.min(1, (Date.now() - mulai) / durasi);
-          var redam = 1 - Math.pow(1 - t, 3);
-          sudutRoda = awal + putaran * redam;
-          gambarRoda();
-          if (t < 1) { requestAnimationFrame(animasi); return; }
-          rodaJalan = false;
-          var posisi = ((-Math.PI / 2 - sudutRoda) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-          var idx = Math.floor(posisi / (Math.PI / 4)) % hadiah.length;
-          var hasil = hadiah[idx];
-          document.getElementById('maya-roda-hasil').textContent = 'Roda berhenti di: ' + hasil;
-          if (window.mayaEfekSuara) window.mayaEfekSuara([784, 988, 1175]);
-          umumkan('Roda keberuntungan berhenti di ' + hasil + '! Selamat buat yang beruntung!');
-        })();
-      });
-
-      var momen = [];
-      klik('maya-tandai-momen', function () {
-        var jam = new Date().toLocaleTimeString('id-ID');
-        momen.push(jam);
-        document.getElementById('maya-momen-status').textContent =
-          'Momen seru tercatat: ' + momen.join(', ') + ' (bahan klip video pendek).';
-        mayaTulisBaris('', 'Momen seru ditandai jam ' + jam + '.', 'maya-baris-sistem');
-      });
-
-      // Jembatan komentar TikTok asli dari program komputer host.
-      var timerJembatan = null, sejakJembatan = 0;
-      klik('maya-sambung-jembatan', function () {
-        var alamat = document.getElementById('maya-jembatan').value.replace(/\/$/, '');
-        var status = document.getElementById('maya-jembatan-status');
-        if (timerJembatan) {
-          clearInterval(timerJembatan); timerJembatan = null;
-          status.textContent = 'Jembatan diputus.';
-          return;
-        }
-        status.textContent = 'Menyambung ke jembatan ' + alamat + ' ...';
-        timerJembatan = setInterval(function () {
-          fetch(alamat + '/api/status?sejak=' + sejakJembatan)
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-              status.textContent = 'Jembatan tersambung. Komentar TikTok asli masuk ke panel.';
-              (data.events || []).forEach(function (ev) {
-                sejakJembatan = Math.max(sejakJembatan, ev.id || 0);
-                if (ev.user && ev.teks) mayaTanggapi(ev.user, ev.teks);
-              });
-            })
-            .catch(function () {
-              status.textContent = 'Jembatan belum terjangkau. Pastikan JALANKAN_WEB.bat jalan di komputer host dan alamatnya benar.';
-            });
-        }, 2000);
-      });
-
-      // Admin: buat kode premium + dashboard pembeli + afiliasi.
-      function dashboard() {
-        var daftar = [];
-        try { daftar = JSON.parse(localStorage.getItem('cemong-pembeli') || '[]'); } catch (e) {}
-        document.getElementById('maya-dashboard').textContent = daftar.length
-          ? 'Dashboard pembeli: ' + daftar.map(function (d) { return d.nama + ' (' + d.kode + ')'; }).join(', ') + '.'
-          : 'Dashboard pembeli: belum ada penjualan tercatat di browser ini.';
-        return daftar;
-      }
-      klik('maya-buat-kode', function () {
-        var nama = document.getElementById('maya-nama-pembeli').value.trim() || 'Pembeli';
-        var acak = '';
-        var huruf = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        for (var i = 0; i < 6; i++) acak += huruf[Math.floor(Math.random() * huruf.length)];
-        var jumlah = 0;
-        for (var j = 0; j < acak.length; j++) jumlah += acak.charCodeAt(j);
-        var kode = 'CZ-' + acak + '-' + (jumlah % 10);
-        var daftar = dashboard();
-        daftar.push({ nama: nama, kode: kode, tanggal: new Date().toISOString() });
-        try { localStorage.setItem('cemong-pembeli', JSON.stringify(daftar)); } catch (e) {}
-        document.getElementById('maya-kode-baru').textContent = 'Kode buat ' + nama + ': ' + kode;
-        dashboard();
-      });
-      klik('maya-simpan-afiliasi', function () {
-        var kode = document.getElementById('maya-kode-afiliasi').value.trim();
-        try { localStorage.setItem('cemong-afiliasi', kode); } catch (e) {}
-        document.getElementById('maya-afiliasi-status').textContent = kode
-          ? 'Afiliasi aktif: ' + kode + '. Pembeli yang menyebut kode ini tercatat atas namamu.'
-          : 'Kode afiliasi dikosongkan.';
-      });
-      try {
-        var af = localStorage.getItem('cemong-afiliasi');
-        if (af) {
-          document.getElementById('maya-kode-afiliasi').value = af;
-          document.getElementById('maya-afiliasi-status').textContent = 'Afiliasi aktif: ' + af + '.';
-        }
-        var keyTersimpan = localStorage.getItem('cemong-ai-key');
-        if (keyTersimpan) document.getElementById('maya-ai-key').value = keyTersimpan;
-      } catch (e) {}
-      var inputKey = document.getElementById('maya-ai-key');
-      if (inputKey) inputKey.addEventListener('change', function () {
-        try { localStorage.setItem('cemong-ai-key', inputKey.value); } catch (e) {}
-      });
-      dashboard();
-    })();
-
-
-    // --- Gelombang 5: link pembayaran ---
-    (function () {
-      function renderBayar() {
-        var link = '';
-        try { link = localStorage.getItem('cemong-link-bayar') || ''; } catch (e) {}
-        var tombol = document.getElementById('maya-tombol-bayar');
-        var input = document.getElementById('maya-link-bayar');
-        if (link) { tombol.href = link; tombol.style.display = 'inline-block'; input.value = link; }
-        else tombol.style.display = 'none';
-      }
-      var tombolSimpan = document.getElementById('maya-simpan-bayar');
-      if (tombolSimpan) tombolSimpan.addEventListener('click', function () {
-        var link = document.getElementById('maya-link-bayar').value.trim();
-        if (link && !/^https?:\/\//.test(link)) { alert('Link pembayaran harus diawali http:// atau https://'); return; }
-        try { localStorage.setItem('cemong-link-bayar', link); } catch (e) {}
-        renderBayar();
-        mayaTulisBaris('', link ? 'Link pembayaran disimpan, tombol Bayar Premium muncul.' : 'Link pembayaran dikosongkan.', 'maya-baris-sistem');
-      });
-      renderBayar();
-    })();
-
-    tombolDemo.addEventListener('click', function () {
-      if (demoJalan) return;
-      demoJalan = true;
-      tombolDemo.disabled = true;
-      tombolDemo.textContent = 'Demo jalan...';
-      mayaTulisBaris('', 'Mode Demo dimulai, ini komentar simulasi.', 'maya-baris-sistem');
-      var i = 0;
-      function langkah() {
-        if (i >= MAYA_DEMO.length) {
-          demoJalan = false;
-          tombolDemo.disabled = false;
-          tombolDemo.innerHTML = '&#9654; Mode Demo';
-          mayaTulisBaris('', 'Mode Demo selesai. Sekarang giliranmu ngobrol sama Cemong.', 'maya-baris-sistem');
-          return;
-        }
-        var ev = MAYA_DEMO[i++];
-        if (ev[0] === 'masuk') {
-          mayaTulisBaris('', ev[1] + ' baru masuk.', 'maya-baris-sistem');
-          var s = mayaSambut(ev[1]);
-          if (s) { mayaReaksi('maya-lambai', 2200); mayaTulisBaris(mayaAgen.nama, s, 'maya-baris-maya'); mayaBicara(s); }
-        } else if (ev[0] === 'gift') {
-          mayaTulisBaris('', ev[1] + ' mengirim gift ' + ev[2] + '.', 'maya-baris-sistem');
-          var g = mayaTerimaGift(ev[1], ev[2]);
-          if (g) { mayaReaksi('maya-loncat', 2200); mayaHujanHati(); mayaTulisBaris(mayaAgen.nama, g, 'maya-baris-maya'); mayaBicara(g); }
-        } else {
-          mayaTanggapi(ev[1], ev[2]);
-        }
-        setTimeout(langkah, 2800);
-      }
-      langkah();
-    });
-
-    mayaTulisBaris(mayaAgen.nama, mayaNamaAgen('Halo, aku Cemong si kucing. Klik Ngobrol Pakai Suara lalu bicara, atau tulis komentar di bawah. Curhat, pantun, bercanda, tebak-tebakan, semua boleh.'), 'maya-baris-maya');
-  })();
-  </script>
+<div class="card">
+<div class="avatar"><img id="avatarImg" src="teh-osa-3d.webp" alt="Teh OSA 3D"></div>
+<h1>OSA (OIKI SMART AGENT)</h1>
+<div class="sub">Teh OSA — Agent Live dari Kang Zen</div>
+<div id="ekspresi">😊 Senang</div><div id="subtitle">Halo, panggil aku OSA, atau kalau kamu orang Sunda, panggil aku Teh OSA.</div>
+<label>Ganti gambar Teh OSA (pilih dari HP/PC kamu)</label>
+<input type="file" id="gantiGambar" accept="image/*">
+<button class="secondary" id="resetGambar">Kembalikan Gambar Asli</button>
+<label>Server Otak OSA (alamat Cloudflare Worker)</label>
+<input id="server" placeholder="https://osa-brain.namaakun.workers.dev">
+<button class="secondary" id="tes">Tes Otak</button>
+<label>Nama kamu</label>
+<input id="nama" placeholder="Nama penonton">
+<label>Pesan / pertanyaan</label>
+<input id="pesan" placeholder="Tulis pertanyaan, lalu Kirim">
+<button class="primary" id="kirim">Kirim</button>
+<button class="primary" id="mic">🎤 Ngobrol Suara</button>
+<button class="secondary" id="stop">Berhenti</button>
+<div id="log"></div>
+<p style="color:#94a3b8;font-size:13px">Versi HTML OSA 1 Jan 2027, Teh OSA berekspresi: berkedip, mulut bergerak saat bicara, tertawa, dan ikut sedih. API key hanya di server Cloudflare Kang Zen, tidak ada di halaman ini.</p>
 </div>
+<script>
+const $=id=>document.getElementById(id);
+const log=t=>{$('log').textContent+=t+"\n";$('log').scrollTop=1e9};
+const imgOsa=$('avatarImg');
 
-  <footer class="kaki">Cemong versi website: ngobrol suara/teks di halaman ini (mic paling lancar di Chrome). Live TikTok asli tetap pakai program Cemong di komputer Kang Zen.</footer>
-</main>
+/* ---------- Ekspresi Teh OSA ----------
+   Lima gambar wajah yang sama: senang (utama), bicara (mulut terbuka),
+   kedip, tertawa, empati. Saat Teh OSA bicara, gambar berganti-ganti
+   mengikuti suara; saat diam, dia berkedip sendiri. */
+const FRAME={
+  senang:'teh-osa-3d.webp',
+  bicara:'teh-osa-bicara.webp',
+  kedip:'teh-osa-kedip.webp',
+  tertawa:'teh-osa-tertawa.webp',
+  empati:'teh-osa-empati.webp'
+};
+Object.values(FRAME).forEach(src=>{const i=new Image();i.src=src;});
+let gambarSendiri=localStorage.getItem('osaGambar')||null;
+let frameGagal=false;   // file ekspresi belum ter-upload -> pakai gambar utama saja
+let mood='senang';      // senang | tertawa | empati
+let sedangBicara=false;
+let timerBicara=null,timerKedip=null,timerPengaman=null;
+
+function setFrame(nama){
+  if(gambarSendiri||frameGagal)return;
+  const src=FRAME[nama];
+  if(src&&!imgOsa.src.endsWith(src))imgOsa.src=src;
+}
+imgOsa.onerror=()=>{
+  if(gambarSendiri)return;
+  if(!imgOsa.src.endsWith(FRAME.senang)){
+    frameGagal=true;
+    imgOsa.src=FRAME.senang;
+    log('File gambar ekspresi belum lengkap di repo, Teh OSA pakai gambar utama dulu. Upload semua file teh-osa-*.webp ya.');
+  }
+};
+if(gambarSendiri)imgOsa.src=gambarSendiri;
+
+function jadwalKedip(){
+  clearTimeout(timerKedip);
+  timerKedip=setTimeout(()=>{
+    if(!sedangBicara&&!gambarSendiri&&!frameGagal&&document.visibilityState==='visible'){
+      setFrame('kedip');
+      setTimeout(()=>{if(!sedangBicara)setFrame(mood);},160);
+    }
+    jadwalKedip();
+  },2600+Math.random()*2600);
+}
+jadwalKedip();
+
+function mulaiBicara(){
+  sedangBicara=true;
+  document.querySelector('.avatar').classList.add('bicara');
+  clearInterval(timerBicara);
+  if(gambarSendiri||frameGagal)return;
+  // Pola ganti gambar per suasana: mulut membuka-menutup mengikuti bicara.
+  const pola=mood==='tertawa'?['tertawa']
+            :mood==='empati'?['empati','empati','bicara','empati']
+            :['bicara','senang'];
+  let i=0;
+  setFrame(pola[0]);
+  timerBicara=setInterval(()=>{i=(i+1)%pola.length;setFrame(pola[i]);},190);
+}
+function selesaiBicara(){
+  sedangBicara=false;
+  clearInterval(timerBicara);
+  clearTimeout(timerPengaman);
+  document.querySelector('.avatar').classList.remove('bicara');
+  setFrame(mood);
+}
+
+/* ---------- Suara ---------- */
+let sudahInteraksi=false,perluSapaan=false;
+function pilihSuara(){
+  const daftar=speechSynthesis.getVoices();
+  return daftar.find(v=>/gadis|indonesia/i.test(v.name))
+      || daftar.find(v=>v.lang&&v.lang.toLowerCase().startsWith('id'))
+      || null;
+}
+if('speechSynthesis' in window){
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+}
+function suara(teks){
+  if(!('speechSynthesis' in window)){log('Browser ini tidak mendukung suara.');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(teks);
+  u.lang='id-ID';u.rate=1;u.pitch=1.15;
+  const v=pilihSuara();
+  if(v)u.voice=v;
+  u.onstart=mulaiBicara;
+  u.onend=selesaiBicara;
+  u.onerror=e=>{
+    selesaiBicara();
+    // Suara otomatis saat halaman dibuka sering diblokir HP sebelum ada sentuhan.
+    // Sapaan diulang pada sentuhan pertama, jadi tidak hilang begitu saja.
+    if(!sudahInteraksi&&(e.error==='not-allowed'||e.error==='interrupted'))perluSapaan=true;
+  };
+  speechSynthesis.speak(u);
+  // Pengaman: sebagian browser tidak mengirim onend. Perkiraan lama bicara
+  // dari panjang teks, supaya mulut Teh OSA tidak bergerak terus.
+  clearTimeout(timerPengaman);
+  timerPengaman=setTimeout(selesaiBicara,Math.max(2500,teks.length*110));
+  mulaiBicara();
+}
+const SAPAAN='Halo, panggil aku OSA, atau kalau kamu orang Sunda, panggil aku Teh OSA. Aku Agent Live dari Kang Zen, siap menemani kamu ngobrol apa saja. Sini, cerita sama Teh OSA.';
+function tampil(teks){
+  diamSejak=Date.now();
+  $('subtitle').textContent=teks;log('Teh OSA: '+teks);
+  const t=teks.toLowerCase();
+  if(/sedih|galau|maaf|menangis|sabar ya|yang kuat/.test(t)){mood='empati';$('ekspresi').textContent='🥺 Ikut sedih';}
+  else if(/haha|lucu|bercanda|ngakak/.test(t)){mood='tertawa';$('ekspresi').textContent='😂 Tertawa';}
+  else if(/semangat|rezeki|berhasil|selamat/.test(t)){mood='senang';$('ekspresi').textContent='🤩 Semangat';}
+  else{mood='senang';$('ekspresi').textContent='😊 Senang';}
+  suara(teks);
+}
+
+/* ---------- Otak (server Cloudflare) ---------- */
+function rapikanServer(nilai){
+  let s=(nilai||'').trim().replace(/\/+$/,'');
+  if(s&&!/^https?:\/\//i.test(s))s='https://'+s;   // boleh tanpa https://
+  return s;
+}
+$('server').value=localStorage.getItem('osaServer')||'';
+$('server').addEventListener('input',()=>{
+  localStorage.setItem('osaServer',rapikanServer($('server').value));
+});
+async function tanya(pesan){
+  const server=rapikanServer($('server').value);
+  $('server').value=server;
+  localStorage.setItem('osaServer',server);
+  if(!server){tampil('Server Otak OSA belum diisi, Kang Zen. Isi alamat Cloudflare Worker dulu ya.');return;}
+  log('Kamu: '+pesan);
+  try{
+    const r=await fetch(server+'/',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({user:$('nama').value.trim()||'penonton',message:pesan})});
+    const d=await r.json();
+    if(d.reply)tampil(d.reply);else throw new Error(d.error||'Server tidak menjawab');
+  }catch(e){
+    log('Otak AI gagal: '+e.message);
+    tampil('Maaf, otak Teh OSA lagi tidak nyambung. Cek alamat server dan Tes Otak dulu ya.');
+  }
+}
+$('kirim').onclick=()=>{const p=$('pesan').value.trim();if(p){tanya(p);$('pesan').value='';}};
+$('pesan').onkeydown=e=>{if(e.key==='Enter')$('kirim').click();};
+$('tes').onclick=()=>tanya('Halo Teh OSA, kamu siapa?');
+$('stop').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();selesaiBicara();};
+
+/* ---------- Mic ---------- */
+let rec=null;
+$('mic').onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){tampil('Browser ini belum mendukung mic. Pakai Chrome ya.');return;}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  selesaiBicara();
+  rec=new SR();rec.lang='id-ID';rec.interimResults=false;
+  rec.onresult=e=>tanya(e.results[0][0].transcript);
+  rec.onerror=e=>{
+    log('Mic error: '+e.error);
+    $('subtitle').textContent=e.error==='not-allowed'
+      ?'Mic belum diizinkan. Izinkan mic untuk halaman ini di Chrome ya.'
+      :'Mic tidak jalan ('+e.error+'). Coba lagi ya.';
+  };
+  rec.start();log('Mic aktif, silakan bicara...');
+  $('subtitle').textContent='Teh OSA mendengarkan... silakan bicara.';
+};
+
+/* ---------- Ganti gambar sendiri ----------
+   Gambar pilihan user dikecilkan dulu sebelum disimpan, supaya foto HP
+   yang besar tidak gagal tersimpan diam-diam. Selama gambar sendiri
+   dipakai, ekspresi wajah bawaan nonaktif; tombol reset mengembalikannya. */
+$('gantiGambar').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);
+  const im=new Image();
+  im.onload=()=>{
+    const maks=800,skala=Math.min(1,maks/Math.max(im.width,im.height));
+    const c=document.createElement('canvas');
+    c.width=Math.round(im.width*skala);c.height=Math.round(im.height*skala);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    gambarSendiri=c.toDataURL('image/jpeg',0.85);
+    imgOsa.src=gambarSendiri;
+    try{
+      localStorage.setItem('osaGambar',gambarSendiri);
+      log('Gambar Teh OSA diganti dan tersimpan di browser ini.');
+    }catch(_){
+      log('Gambar Teh OSA diganti untuk sesi ini, tapi tidak bisa tersimpan permanen di browser (penyimpanan penuh).');
+    }
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);log('File itu tidak bisa dibaca sebagai gambar.');};
+  im.src=url;
+};
+$('resetGambar').onclick=()=>{
+  localStorage.removeItem('osaGambar');
+  gambarSendiri=null;
+  frameGagal=false;
+  imgOsa.src=FRAME[mood]||FRAME.senang;
+  log('Gambar Teh OSA dikembalikan ke asli, ekspresi wajah aktif lagi.');
+};
+
+/* ---------- Berasa hidup: menyapa duluan kalau diam ---------- */
+const sapaanHidup=[
+ 'Eh, masih di sini kan? Teh OSA temani ngobrol ya.',
+ 'Lagi mikirin apa? Cerita dong sama Teh OSA.',
+ 'Kalau lagi galau atau bosan, sini ngobrol sama Teh OSA.',
+ 'Mau pantun, bercanda, atau curhat? Teh OSA siap.',
+ 'Jangan diam saja, Teh OSA kangen diajak ngobrol.'];
+let diamSejak=Date.now();
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{
+  diamSejak=Date.now();
+  if(!sudahInteraksi){
+    sudahInteraksi=true;
+    if(perluSapaan){perluSapaan=false;tampil(SAPAAN);}
+  }
+}));
+setInterval(()=>{
+  if(Date.now()-diamSejak>90000&&!sedangBicara&&document.visibilityState==='visible'){
+    diamSejak=Date.now();
+    tampil(sapaanHidup[Math.floor(Math.random()*sapaanHidup.length)]);
+  }
+},10000);
+setTimeout(()=>tampil(SAPAAN),800);
+</script>
 </body>
 </html>
