@@ -9,8 +9,11 @@
 body{font-family:Segoe UI,system-ui,sans-serif;background:#0b1026;color:#f9fafb;margin:0;padding:16px;box-sizing:border-box}
 .card{max-width:640px;margin:0 auto;background:#151b3d;border-radius:20px;padding:20px}
 h1{margin:0 0 4px;font-size:26px}.sub{color:#a5b4fc;margin-bottom:16px}
-.avatar{text-align:center;border-radius:18px;background:linear-gradient(160deg,#312e81,#7c3aed 55%,#ec4899);background-size:cover;background-position:center;overflow:hidden}
-.avatar img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:18px}
+.avatar{position:relative;text-align:center;border-radius:18px;background:linear-gradient(160deg,#312e81,#7c3aed 55%,#ec4899);background-size:cover;background-position:center;overflow:hidden}
+.avatarStage{position:relative;animation:napasHalus 4.5s ease-in-out infinite alternate;transform-origin:50% 85%}
+@keyframes napasHalus{from{transform:scale(1) translateY(0)}to{transform:scale(1.006) translateY(-2px)}}
+.avatar img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:18px;display:block}
+#avatarImg2{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .18s ease-in-out}
 #ekspresi{text-align:center;color:#fde68a;font-weight:700;margin:6px}
 #subtitle{background:#000;border-radius:14px;padding:16px;font-size:22px;font-weight:700;text-align:center;min-height:64px}
 input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #374151;margin:6px 0}
@@ -22,7 +25,7 @@ label{font-size:14px;color:#c7d2fe}
 </head>
 <body>
 <div class="card">
-<div class="avatar"><img id="avatarImg" src="teh-osa-mulut-tutup.webp" alt="Teh OSA 3D"></div>
+<div class="avatar"><div class="avatarStage"><img id="avatarImg" src="teh-osa-mulut-tutup.webp" alt="Teh OSA 3D"><img id="avatarImg2" alt="" aria-hidden="true"></div></div>
 <h1>OSA (OIKI SMART AGENT)</h1>
 <div class="sub" id="subJudul">Teh OSA — Agent Live dari Kang Zen</div>
 <div id="ekspresi">😌 Diam</div><div id="subtitle">Klik Ngobrol Suara atau tulis pesan untuk mulai ngobrol.</div>
@@ -90,7 +93,7 @@ label{font-size:14px;color:#c7d2fe}
 <script>
 const $=id=>document.getElementById(id);
 const log=t=>{$('log').textContent+=t+"\n";$('log').scrollTop=1e9};
-const imgOsa=$('avatarImg');
+const imgOsa=$('avatarImg');const imgOsa2=$('avatarImg2');
 
 
 /* ---------- Login Admin/User & Menu Pro ----------
@@ -273,7 +276,7 @@ const FRAME={
 };
 const frameHilang=new Set();
 /* Preload bertahap supaya HP ringan: gambar utama dulu, sisanya menyusul. */
-const FRAME_DIPAKAI=['mulutTutup','mulutA','mulutI','mulutU','mulutE','mulutO','senyum','bicara']; /* satu gambar asli, hanya mulut bergerak */
+const FRAME_DIPAKAI=['mulutTutup','mulutA','mulutI','mulutU','mulutE','mulutO','senyum','bicara','kedip','melambai','menjelaskan','tanganTerbuka','tanganMengajak','jempol','satuJari','menunjuk','tanganDada','ciumJauh','tepukTangan'];
 FRAME_DIPAKAI.forEach((nama,idx)=>{setTimeout(()=>{const im=new Image();im.onerror=()=>frameHilang.add(nama);im.src=FRAME[nama];},idx*60);});
 
 /* ---------- Gesture tangan saja ----------
@@ -298,11 +301,22 @@ let mood='senang';
 let sedangBicara=false;
 let timerKedip=null,timerPengaman=null;
 let jadwalViseme=[];
-function setFrame(nama){
+let frameSekarang='mulutTutup',timerCrossfade=null;
+function setFrame(nama,transisi=180){
   if(gambarSendiri)return;
   if(frameHilang.has(nama))nama=(nama==='kedip'||nama==='kedip2')?'senang':(FRAME[mood]?mood:'senang');
   const src=FRAME[nama]||FRAME.senang;
-  if(!imgOsa.src.endsWith(src))imgOsa.src=src;
+  if(nama===frameSekarang&&imgOsa.src.endsWith(src))return;
+  frameSekarang=nama;
+  clearTimeout(timerCrossfade);
+  imgOsa2.style.transitionDuration=transisi+'ms';
+  imgOsa2.onload=()=>{
+    if(frameSekarang!==nama)return;
+    imgOsa2.style.opacity='1';
+    timerCrossfade=setTimeout(()=>{imgOsa.src=src;imgOsa2.style.opacity='0';},transisi+20);
+  };
+  imgOsa2.onerror=()=>{imgOsa.src=FRAME.senang;imgOsa2.style.opacity='0';};
+  imgOsa2.src=src;
 }
 imgOsa.onerror=()=>{
   if(gambarSendiri)return;
@@ -310,7 +324,13 @@ imgOsa.onerror=()=>{
 };
 if(gambarSendiri)imgOsa.src=gambarSendiri;
 
-function jadwalKedip(){/* diam total: tanpa kedip, tanpa gesture */}
+function jadwalKedip(){
+  clearTimeout(timerKedip);
+  timerKedip=setTimeout(()=>{
+    if(!sedangBicara&&!gambarSendiri){setFrame('kedip',70);setTimeout(()=>{if(!sedangBicara)setFrame('mulutTutup',90);},150);}
+    jadwalKedip();
+  },3800+Math.random()*2700);
+}
 jadwalKedip();
 /* Viseme perkiraan dari teks: bentuk mulut mengikuti bunyi huruf.
    Ini mendekati lip-sync, bukan lip-sync persis per kata. */
@@ -320,13 +340,13 @@ function visemePilih(jenis){const p=VISEME[jenis]||VISEME.bicara;_vis[jenis]=((_
 function visemeDariTeks(teks){
   const hasil=[];const t=(teks||'').toLowerCase();
   for(const ch of t){
-    if('aiueo'.includes(ch))hasil.push([visemePilih(ch),105]);
-    else if('mbp'.includes(ch))hasil.push([visemePilih('tutup'),85]);
-    else if('fv'.includes(ch))hasil.push([visemePilih('i'),75]);
-    else if('wq'.includes(ch))hasil.push([visemePilih('u'),80]);
-    else if(',.!?;:'.includes(ch))hasil.push([visemePilih('senyum'),230]);
-    else if(ch===' ')hasil.push([null,55]);
-    else if(/[a-z]/.test(ch))hasil.push([visemePilih('bicara'),62]);
+    if('aiueo'.includes(ch))hasil.push([visemePilih(ch),120]);
+    else if('mbp'.includes(ch))hasil.push([visemePilih('tutup'),95]);
+    else if('fv'.includes(ch))hasil.push([visemePilih('i'),85]);
+    else if('wq'.includes(ch))hasil.push([visemePilih('u'),90]);
+    else if(',.!?;:'.includes(ch))hasil.push([visemePilih('senyum'),340]);
+    else if(ch===' ')hasil.push([null,80]);
+    else if(/[a-z]/.test(ch))hasil.push([visemePilih('bicara'),72]);
   }
   return hasil;
 }
@@ -353,11 +373,18 @@ function mulaiBicara(teks){
   jadwalViseme.forEach(clearTimeout);jadwalViseme=[];
   if(gambarSendiri)return;
   const isi=teks||teksBicara||'';
-  setFrame('mulutTutup');
-  const urutan=visemeDariTeks(isi);
-  let waktu=0; // langsung mulut mengikuti bunyi
-  urutan.forEach(([frame,durasi],idx)=>{
-    if(frame)jadwalViseme.push(setTimeout(()=>{if(sedangBicara)setFrame(frame);},waktu));
+  /* Gesture pembuka ditahan cukup lama (900ms) supaya tidak berkedip cepat,
+     lalu mulut mengikuti kata. Badan tetap diam, hanya crossfade halus. */
+  setFrame(gestureUntuk(isi),260);
+  const mentah=visemeDariTeks(isi);
+  const urutan=[];
+  mentah.forEach(([frame,durasi])=>{
+    const akhir=urutan[urutan.length-1];
+    if(akhir&&akhir[0]===frame)akhir[1]+=durasi; else urutan.push([frame,durasi]);
+  });
+  let waktu=900;
+  urutan.forEach(([frame,durasi])=>{
+    if(frame)jadwalViseme.push(setTimeout(()=>{if(sedangBicara)setFrame(frame,55);},waktu));
     waktu+=durasi;
   });
 }
@@ -365,7 +392,8 @@ function selesaiBicara(){
   sedangBicara=false;
   clearTimeout(timerPengaman);
   jadwalViseme.forEach(clearTimeout);jadwalViseme=[];
-  setFrame('mulutTutup');
+  setFrame(gestureUntuk(teksBicara),260);
+  jadwalViseme.push(setTimeout(()=>{if(!sedangBicara)setFrame('mulutTutup',220);},1100));
   $('ekspresi').textContent=namaAgent()+' · 😌 Diam';
 }
 
