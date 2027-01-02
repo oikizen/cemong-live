@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSA (OIKI SMART AGENT) — Teh OSA</title>
+<!-- OSA final: pilihan karakter Teh OSA (200 gambar) / Robot OSA (200 gambar) di Menu Pro. Upload index.html + semua 400 file .webp ke repo osa-live. -->
+<style>
+body{font-family:Segoe UI,system-ui,sans-serif;background:#0b1026;color:#f9fafb;margin:0;padding:16px;box-sizing:border-box}
+.card{max-width:640px;margin:0 auto;background:#151b3d;border-radius:20px;padding:20px}
+h1{margin:0 0 4px;font-size:26px}.sub{color:#a5b4fc;margin-bottom:16px}
+.avatar{position:relative;text-align:center;border-radius:18px;background:linear-gradient(160deg,#312e81,#7c3aed 55%,#ec4899);background-size:cover;background-position:center;overflow:hidden}
+.avatarStage{position:relative;animation:napasHalus 4.5s ease-in-out infinite alternate;transform-origin:50% 85%}
+@keyframes napasHalus{from{transform:scale(1) translateY(0)}to{transform:scale(1.006) translateY(-2px)}}
+.avatar img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:18px;display:block}
+#avatarImg2{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .18s ease-in-out}
+#ekspresi{text-align:center;color:#fde68a;font-weight:700;margin:6px}
+#subtitle{background:#000;border-radius:14px;padding:16px;font-size:22px;font-weight:700;text-align:center;min-height:64px}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #374151;margin:6px 0}
+button{padding:12px 16px;border:0;border-radius:12px;font-weight:700;cursor:pointer;margin:4px 2px}
+.primary{background:#22c55e;color:#052e16}.secondary{background:#334155;color:#fff}
+#log{white-space:pre-wrap;background:#0f172a;border-radius:12px;padding:12px;height:160px;overflow:auto;font-size:14px}
+label{font-size:14px;color:#c7d2fe}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="avatar"><div class="avatarStage"><img id="avatarImg" src="teh-osa-mulut-tutup.webp" alt="Teh OSA 3D"><img id="avatarImg2" alt="" aria-hidden="true"></div></div>
+<h1>OSA (OIKI SMART AGENT)</h1>
+<div class="sub" id="subJudul">Teh OSA — Agent Live dari Kang Zen</div>
+<div id="ekspresi">😌 Diam</div><div id="subtitle">Klik Ngobrol Suara atau tulis pesan untuk mulai ngobrol.</div>
+<button class="primary" id="mic">🎤 Ngobrol Suara</button>
+<button class="secondary" id="stop">Berhenti</button>
+<details id="menuSuara" style="margin-top:10px"><summary id="labelSuara" style="cursor:pointer;font-weight:700">🔊 Pilihan Suara Teh OSA</summary>
+<label>Suara dari perangkat kamu</label>
+<select id="pilihanSuara" style="width:100%;padding:12px;border-radius:10px;margin:6px 0"></select>
+<label>Gaya suara</label>
+<select id="gayaSuara" style="width:100%;padding:12px;border-radius:10px;margin:6px 0">
+<option value="lembut">Lembut (nada sedang, agak pelan)</option>
+<option value="ceria">Ceria (nada lebih tinggi)</option>
+<option value="dewasa">Dewasa (nada lebih rendah)</option>
+<option value="santai">Santai (pelan dan tenang)</option>
+</select>
+<button class="secondary" id="sampelSuara">▶ Dengar Sampel Suara</button>
+<p style="color:#94a3b8;font-size:13px;margin:6px 0">Kualitas suara mengikuti suara bawaan HP/komputer kamu, jadi bisa berbeda di tiap perangkat.</p>
+</details>
+<details id="menuLogin" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">🔐 Login Admin / User</summary>
+<div id="loginForm">
+<label>Username</label>
+<input id="loginUser" autocomplete="username" placeholder="Username">
+<label>Password</label>
+<input id="loginPass" type="password" autocomplete="current-password" placeholder="Password">
+<button class="primary" id="loginBtn">Login</button>
+</div>
+<div id="loginStatus" style="margin:8px 0;color:#fde68a"></div>
+<button class="secondary" id="logoutBtn" style="display:none">Logout</button>
+</details>
+<details id="menuPro" style="margin-top:14px"><summary id="menuProJudul" style="cursor:pointer;font-weight:700">🔒 Menu Pro — Pengaturan Tampilan (login dulu)</summary>
+<div id="menuProIsi" style="display:none">
+<label>Pilihan Karakter</label>
+<select id="pilihanKarakter" style="width:100%;padding:12px;border-radius:10px;margin:6px 0">
+<option value="teh">Teh OSA</option>
+<option value="robot">Robot OSA</option>
+</select>
+<p style="color:#94a3b8;font-size:13px;margin:6px 0">Pilihan karakter tersimpan di browser ini. Mengganti karakter akan mengembalikan gambar bawaan karakter itu.</p>
+<label id="labelGantiGambar">Ganti gambar Teh OSA (pilih dari HP/PC kamu)</label>
+<input type="file" id="gantiGambar" accept="image/*">
+<button class="secondary" id="resetGambar">Kembalikan Gambar Semula</button>
+<label>Background avatar</label>
+<div>
+<button class="secondary bgPilihan" data-bg="gradasi-ungu">Gradasi Ungu</button>
+<button class="secondary bgPilihan" data-bg="gradasi-biru">Gradasi Biru</button>
+<button class="secondary bgPilihan" data-bg="gradasi-senja">Gradasi Senja</button>
+<button class="secondary bgPilihan" data-bg="gradasi-hijau">Gradasi Hijau</button>
+</div>
+<label>Warna background sendiri</label>
+<input type="color" id="bgWarna" value="#312e81" style="height:48px;padding:4px">
+<label>Upload gambar background sendiri</label>
+<input type="file" id="bgGambar" accept="image/*">
+<button class="secondary" id="resetBackground">Kembalikan Background Semula</button>
+<label>Nama Agent</label>
+<input id="namaAgent" placeholder="Teh OSA">
+<label>Nama Pemilik Agent</label>
+<input id="namaPemilik" placeholder="Kang Zen">
+<button class="secondary" id="resetNama">Kembalikan Nama Semula</button>
+</div>
+</details>
+<!-- server tersembunyi -->
+<input type="hidden" id="server" value="https://osa-brain.aitueasy.workers.dev">
+<button class="secondary" id="tes" style="display:none">Tes Otak</button>
+<label>Nama kamu</label>
+<input id="nama" placeholder="Nama penonton">
+<label>Pesan / pertanyaan</label>
+<input id="pesan" placeholder="Tulis pertanyaan, lalu Kirim">
+<button class="primary" id="kirim">Kirim</button>
+<div id="log" style="display:none"></div>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const log=t=>{$('log').textContent+=t+"\n";$('log').scrollTop=1e9};
+const imgOsa=$('avatarImg');const imgOsa2=$('avatarImg2');
+
+
+/* ---------- Login Admin/User & Menu Pro ----------
+   Konsumen biasa hanya melihat sampel (avatar + ngobrol).
+   Menu Pro (ganti gambar/background/nama) terkunci sampai login berhasil.
+   Password TIDAK ada di halaman ini: pemeriksaan dilakukan Server. */
+function sesiLogin(){
+  try{return JSON.parse(localStorage.getItem('osaSesi')||'null');}catch(_){return null;}
+}
+function terapkanKunciPro(){
+  const sesi=sesiLogin();
+  const terbuka=!!(sesi&&sesi.role);
+  $('menuProIsi').style.display=terbuka?'':'none';
+  $('menuProJudul').textContent=terbuka
+    ?'⭐ Menu Pro — Pengaturan Tampilan ('+sesi.role+')'
+    :'🔒 Menu Pro — Pengaturan Tampilan (login dulu)';
+  $('loginForm').style.display=terbuka?'none':'';
+  $('logoutBtn').style.display=terbuka?'':'none';
+  $('loginStatus').textContent=terbuka
+    ?'Sudah login sebagai '+sesi.username+' ('+sesi.role+'). Menu Pro terbuka.'
+    :'Belum login. Menu Pro terkunci.';
+  document.querySelectorAll('#menuProIsi input,#menuProIsi button,#menuProIsi select')
+    .forEach(el=>{el.disabled=!terbuka;});
+  return terbuka;
+}
+async function loginPro(){
+  const username=$('loginUser').value.trim();
+  const password=$('loginPass').value;
+  if(!username||!password){$('loginStatus').textContent='Isi username dan password dulu ya.';return;}
+  const server=rapikanServer($('server').value);
+  $('loginStatus').textContent='Memeriksa ke Server...';
+  try{
+    const r=await fetch(server+'/login',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username,password})});
+    const d=await r.json();
+    if(r.ok&&d.ok&&d.role){
+      localStorage.setItem('osaSesi',JSON.stringify(
+        {username:d.username||username,role:d.role,token:d.token||'',ts:Date.now()}));
+      $('loginPass').value='';
+      terapkanKunciPro();
+      log('Login berhasil sebagai '+d.role+'. Menu Pro terbuka.');
+    }else{
+      $('loginStatus').textContent=d.error||'Login gagal. Username atau password salah.';
+    }
+  }catch(e){
+    $('loginStatus').textContent='Tidak bisa menghubungi Server. Coba lagi ya.';
+    log('Login gagal: '+e.message);
+  }
+}
+function logoutPro(){
+  localStorage.removeItem('osaSesi');
+  $('menuPro').open=false;
+  terapkanKunciPro();
+  log('Logout. Menu Pro terkunci lagi.');
+}
+$('loginBtn').onclick=loginPro;
+$('loginPass').onkeydown=e=>{if(e.key==='Enter')loginPro();};
+$('logoutBtn').onclick=logoutPro;
+
+/* ---------- Nama agent & pemilik (bisa diubah user) ---------- */
+function namaAgent(){return (localStorage.getItem('osaNamaAgent')||'').trim()||(localStorage.getItem('osaKarakter')==='robot'?'Robot OSA':'Teh OSA');}
+function namaPemilik(){return (localStorage.getItem('osaNamaPemilik')||'').trim()||'Kang Zen';}
+function terapkanNama(){
+  const a=namaAgent(),o=namaPemilik();
+  document.title='OSA (OIKI SMART AGENT) — '+a;
+  $('subJudul').textContent=a+' — Agent Live dari '+o;
+  $('labelGantiGambar').textContent='Ganti gambar '+a+' (pilih dari HP/PC kamu)';
+  imgOsa.alt=a+' 3D';
+  $('namaAgent').value=(a==='Teh OSA'||a==='Robot OSA')?'':a;
+  $('labelSuara').textContent='🔊 Pilihan Suara '+a;
+  $('namaAgent').placeholder=localStorage.getItem('osaKarakter')==='robot'?'Robot OSA':'Teh OSA';
+  $('namaPemilik').value=o==='Kang Zen'?'':o;
+}
+$('namaAgent').addEventListener('input',e=>{localStorage.setItem('osaNamaAgent',e.target.value.trim());terapkanNama();});
+$('namaPemilik').addEventListener('input',e=>{localStorage.setItem('osaNamaPemilik',e.target.value.trim());terapkanNama();});
+$('resetNama').onclick=()=>{
+  localStorage.removeItem('osaNamaAgent');localStorage.removeItem('osaNamaPemilik');
+  terapkanNama();log('Nama dikembalikan semula: '+namaAgent()+', pemilik Kang Zen.');
+};
+
+/* ---------- Background avatar (bisa diubah user kapan pun) ----------
+   Gambar karakter transparan, jadi background di belakangnya bebas:
+   gradasi bawaan, warna sendiri, atau gambar upload user. */
+const BG_GRADASI={
+  'gradasi-ungu':'linear-gradient(160deg,#312e81,#7c3aed 55%,#ec4899)',
+  'gradasi-biru':'linear-gradient(160deg,#082f49,#0284c7 55%,#22d3ee)',
+  'gradasi-senja':'linear-gradient(160deg,#7c2d12,#ea580c 55%,#facc15)',
+  'gradasi-hijau':'linear-gradient(160deg,#052e16,#16a34a 55%,#a3e635)'
+};
+function terapkanBackground(){
+  const stage=document.querySelector('.avatar');
+  let bg=null;
+  try{bg=JSON.parse(localStorage.getItem('osaBackground')||'null');}catch(_){}
+  if(bg&&bg.jenis==='warna')stage.style.background=bg.nilai;
+  else if(bg&&bg.jenis==='gambar')stage.style.background='url("'+bg.nilai+'") center/cover no-repeat';
+  else stage.style.background=BG_GRADASI[(bg&&bg.nilai)]||BG_GRADASI['gradasi-ungu'];
+}
+function simpanBackground(bg){
+  try{localStorage.setItem('osaBackground',JSON.stringify(bg));}
+  catch(_){log('Background diganti untuk sesi ini, tapi tidak bisa tersimpan permanen (penyimpanan penuh).');}
+  terapkanBackground();
+}
+document.querySelectorAll('.bgPilihan').forEach(b=>b.onclick=()=>simpanBackground({jenis:'gradasi',nilai:b.dataset.bg}));
+$('bgWarna').addEventListener('input',e=>simpanBackground({jenis:'warna',nilai:e.target.value}));
+$('bgGambar').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);const im=new Image();
+  im.onload=()=>{
+    const maks=1200,skala=Math.min(1,maks/Math.max(im.width,im.height));
+    const c=document.createElement('canvas');
+    c.width=Math.round(im.width*skala);c.height=Math.round(im.height*skala);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    simpanBackground({jenis:'gambar',nilai:c.toDataURL('image/jpeg',0.85)});
+    log('Background diganti gambar sendiri dan tersimpan di browser ini.');
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);log('File background itu tidak bisa dibaca sebagai gambar.');};
+  im.src=url;
+};
+$('resetBackground').onclick=()=>{
+  localStorage.removeItem('osaBackground');terapkanBackground();
+  log('Background dikembalikan semula (gradasi ungu).');
+};
+terapkanNama();terapkanBackground();terapkanKunciPro();
+
+/* ---------- Ekspresi Teh OSA ----------
+   Lima gambar wajah yang sama: senang (utama), bicara (mulut terbuka),
+   kedip, tertawa, empati. Saat Teh OSA bicara, gambar berganti-ganti
+   mengikuti suara; saat diam, dia berkedip sendiri. */
+const FRAME_TEH={
+  utama:'teh-osa-baru-diam.webp', alisMikir:'teh-osa-alis-mikir.webp', alisNaik:'teh-osa-alis-naik.webp', alisSenang:'teh-osa-alis-senang.webp',
+  anggukDalam:'teh-osa-angguk-dalam.webp', anggukKecil:'teh-osa-angguk-kecil.webp', anggukSenyum:'teh-osa-angguk-senyum.webp', bangga:'teh-osa-bangga.webp',
+  berpikir:'teh-osa-baru-berpikir.webp', bersyukur:'teh-osa-bersyukur.webp', bibirRapat:'teh-osa-bibir-rapat.webp', bicaraKecil:'teh-osa-bicara-kecil.webp',
+  bicaraSemangat:'teh-osa-bicara-semangat.webp', bicara:'teh-osa-baru-bicara.webp', bingung:'teh-osa-bingung.webp', cemburuLucu:'teh-osa-cemburu-lucu.webp',
+  ciumDuaTangan:'teh-osa-cium-dua-tangan.webp', ciumJauh:'teh-osa-baru-cium-jauh.webp', duaTangan:'teh-osa-baru-dua-tangan-terbuka.webp', empati:'teh-osa-baru-empati.webp',
+  empati2:'teh-osa-empati2.webp', fokus:'teh-osa-fokus.webp', gelengKanan:'teh-osa-geleng-kanan.webp', gelengKiri:'teh-osa-geleng-kiri.webp',
+  gigiSenyumTipis:'teh-osa-gigi-senyum-tipis.webp', gugup:'teh-osa-gugup.webp', haru:'teh-osa-haru.webp', hatiDuaTangan:'teh-osa-baru-hati-tangan.webp',
+  hatiJari:'teh-osa-hati-jari.webp', hidungKerut:'teh-osa-hidung-kerut.webp', hitungDua:'teh-osa-hitung-dua.webp', hitungEmpat:'teh-osa-hitung-empat.webp',
+  hitungLima:'teh-osa-hitung-lima.webp', hitungSatu:'teh-osa-hitung-satu.webp', hitungTiga:'teh-osa-baru2-hitung-tiga.webp', ideMuncul:'teh-osa-baru2-satu-jari-atas.webp',
+  jelaskanDua:'teh-osa-jelaskan-dua.webp', jelaskanKanan:'teh-osa-jelaskan-kanan.webp', jelaskanKiri:'teh-osa-jelaskan-kiri.webp', jempolBawah:'teh-osa-jempol-bawah.webp',
+  jempolDua:'teh-osa-baru2-setuju-jempol.webp', jempol:'teh-osa-baru-jempol.webp', kagetBesar:'teh-osa-baru2-terkejut-pipi.webp', kecewa:'teh-osa-kecewa.webp',
+  kedipKanan:'teh-osa-kedip-kanan.webp', kedipKiri:'teh-osa-kedip-kiri.webp', kedip:'teh-osa-kedip.webp', kedip2:'teh-osa-kedip2.webp',
+  kepalaAtas:'teh-osa-kepala-atas.webp', kepalaDongak:'teh-osa-kepala-dongak.webp', kepalaKananDalam:'teh-osa-kepala-kanan-dalam.webp', kepalaKanan:'teh-osa-kepala-kanan.webp',
+  kepalaKiriDalam:'teh-osa-kepala-kiri-dalam.webp', kepalaKiri:'teh-osa-kepala-kiri.webp', kepalaTengah:'teh-osa-kepala-tengah.webp', kepalaTunduk:'teh-osa-kepala-tunduk.webp',
+  khawatir:'teh-osa-khawatir.webp', lambaianCepat:'teh-osa-lambaian-cepat.webp', lambaianDua:'teh-osa-lambaian-dua.webp', lambaianKanan:'teh-osa-baru2-melambai-kanan.webp',
+  lambaianKiri:'teh-osa-lambaian-kiri.webp', lega:'teh-osa-lega.webp', lelah:'teh-osa-baru2-menguap.webp', maluBesar:'teh-osa-malu-besar.webp',
+  manyun:'teh-osa-manyun.webp', mataBerbinar:'teh-osa-baru2-kagum.webp', mataMelebar:'teh-osa-mata-melebar.webp', mataMenyipit:'teh-osa-mata-menyipit.webp',
+  mataSenyum:'teh-osa-mata-senyum.webp', mataTerpejam:'teh-osa-mata-terpejam.webp', mataTertawa:'teh-osa-mata-tertawa.webp', melambai:'teh-osa-baru-melambai.webp',
+  menangis:'teh-osa-menangis.webp', mengangguk:'teh-osa-mengangguk.webp', menjelaskan:'teh-osa-baru-menjelaskan.webp', menolehKanan:'teh-osa-menoleh-kanan.webp',
+  menolehKiri:'teh-osa-menoleh-kiri.webp', menunjuk:'teh-osa-baru2-menunjuk.webp', mikirAtas:'teh-osa-mikir-atas.webp', mikirSamping:'teh-osa-mikir-samping.webp',
+  miringKananDalam:'teh-osa-miring-kanan-dalam.webp', miringKanan:'teh-osa-miring-kanan.webp', miringKiriDalam:'teh-osa-miring-kiri-dalam.webp', miringKiri:'teh-osa-miring-kiri.webp',
+  miringSenyum:'teh-osa-miring-senyum.webp', mulutAKecil:'teh-osa-mulut-a-kecil.webp', mulutALebar:'teh-osa-mulut-a-lebar.webp', mulutASenyum:'teh-osa-mulut-a-senyum.webp',
+  mulutA:'teh-osa-mulut-a.webp', mulutEKecil:'teh-osa-mulut-e-kecil.webp', mulutELebar:'teh-osa-mulut-e-lebar.webp', mulutE:'teh-osa-mulut-e.webp',
+  mulutGigi:'teh-osa-mulut-gigi.webp', mulutIKecil:'teh-osa-mulut-i-kecil.webp', mulutILebar:'teh-osa-mulut-i-lebar.webp', mulutI:'teh-osa-mulut-i.webp',
+  mulutKaget:'teh-osa-mulut-kaget.webp', mulutOKecil:'teh-osa-mulut-o-kecil.webp', mulutOLebar:'teh-osa-mulut-o-lebar.webp', mulutOSenyum:'teh-osa-mulut-o-senyum.webp',
+  mulutO:'teh-osa-mulut-o.webp', mulutSenyumBicara:'teh-osa-mulut-senyum-bicara.webp', mulutTawa:'teh-osa-mulut-tawa.webp', mulutTutup:'teh-osa-mulut-tutup.webp',
+  mulutUKecil:'teh-osa-mulut-u-kecil.webp', mulutULebar:'teh-osa-mulut-u-lebar.webp', mulutU:'teh-osa-mulut-u.webp', paham:'teh-osa-paham.webp',
+  pandangAtas:'teh-osa-pandang-atas.webp', pandangBawah:'teh-osa-pandang-bawah.webp', pandangKananAtas:'teh-osa-pandang-kanan-atas.webp', pandangKananBawah:'teh-osa-pandang-kanan-bawah.webp',
+  pandangKanan:'teh-osa-pandang-kanan.webp', pandangKiriAtas:'teh-osa-pandang-kiri-atas.webp', pandangKiriBawah:'teh-osa-pandang-kiri-bawah.webp', pandangKiri:'teh-osa-pandang-kiri.webp',
+  pelukUdara:'teh-osa-baru2-peluk-diri.webp', penasaranBesar:'teh-osa-penasaran-besar.webp', penasaran:'teh-osa-penasaran.webp', pipiMerah:'teh-osa-pipi-merah.webp',
+  pipiNaik:'teh-osa-pipi-naik.webp', poseBacaKomentar:'teh-osa-pose-baca-komentar.webp', poseBukaLive:'teh-osa-pose-buka-live.webp', poseDadahPenutup:'teh-osa-baru2-dadah-dua-tangan.webp',
+  poseDengarCurhat:'teh-osa-pose-dengar-curhat.webp', poseDengar:'teh-osa-baru-mendengar.webp', poseGiveaway:'teh-osa-pose-giveaway.webp', poseJoget:'teh-osa-baru2-joget.webp',
+  poseNyanyi:'teh-osa-baru2-nyanyi.webp', posePenutup:'teh-osa-pose-penutup.webp', posePresentasi:'teh-osa-pose-presentasi.webp', poseSambut:'teh-osa-baru-sambut.webp',
+  poseSapaNama:'teh-osa-pose-sapa-nama.webp', poseSemangat:'teh-osa-pose-semangat.webp', poseUmumkan:'teh-osa-pose-umumkan.webp', ragu:'teh-osa-baru2-angkat-bahu.webp',
+  salamDuaTangan:'teh-osa-baru-tangan-menyatu.webp', santai:'teh-osa-baru-tenang.webp', satuJari:'teh-osa-baru-satu-jari.webp', sedihAirmata:'teh-osa-sedih-airmata.webp',
+  sedihDalam:'teh-osa-sedih-dalam.webp', sedihTipis:'teh-osa-sedih-tipis.webp', semangat:'teh-osa-baru2-semangat.webp', senangBesar:'teh-osa-senang-besar.webp',
+  senang2:'teh-osa-senang2.webp', senyumLebar:'teh-osa-senyum-lebar.webp', senyumLembut:'teh-osa-senyum-lembut.webp', senyumMalu:'teh-osa-baru-malu.webp',
+  senyumPercaya:'teh-osa-senyum-percaya.webp', senyum:'teh-osa-senyum.webp', serius:'teh-osa-serius.webp', takut:'teh-osa-takut.webp',
+  tanganAngkat:'teh-osa-tangan-angkat.webp', tanganDadaDua:'teh-osa-tangan-dada-dua.webp', tanganDada:'teh-osa-baru2-salam-dada.webp', tanganDagu:'teh-osa-tangan-dagu.webp',
+  tanganDoa:'teh-osa-baru-berdoa.webp', tanganHati:'teh-osa-tangan-hati.webp', tanganHeadset:'teh-osa-baru2-dengar-headset.webp', tanganHijab:'teh-osa-tangan-hijab.webp',
+  tanganKening:'teh-osa-tangan-kening.webp', tanganLayar:'teh-osa-tangan-layar.webp', tanganMemanggil:'teh-osa-tangan-memanggil.webp', tanganMenahan:'teh-osa-tangan-menahan.webp',
+  tanganMengajak:'teh-osa-tangan-mengajak.webp', tanganMenghitung:'teh-osa-tangan-menghitung.webp', tanganMenyapa:'teh-osa-tangan-menyapa.webp', tanganMic:'teh-osa-tangan-mic.webp',
+  tanganMulutKaget:'teh-osa-tangan-mulut-kaget.webp', tanganMulutTawa:'teh-osa-tangan-mulut-tawa.webp', tanganOke:'teh-osa-baru2-oke.webp', tanganPeace:'teh-osa-baru-kedip-peace.webp',
+  tanganPersilakan:'teh-osa-tangan-persilakan.webp', tanganPipi:'teh-osa-tangan-pipi.webp', tanganRentang:'teh-osa-tangan-rentang.webp', tanganSalam:'teh-osa-tangan-salam.webp',
+  tanganSambut:'teh-osa-tangan-sambut.webp', tanganSamping:'teh-osa-tangan-samping.webp', tanganStop:'teh-osa-tangan-stop.webp', tanganTerbuka:'teh-osa-tangan-terbuka.webp',
+  tawaLepas:'teh-osa-tawa-lepas.webp', tegas:'teh-osa-tegas.webp', tepukAtas:'teh-osa-tepuk-atas.webp', tepukSatu:'teh-osa-tepuk-satu.webp',
+  tepukTangan:'teh-osa-baru2-tepuk-tangan.webp', terkejut:'teh-osa-baru-kaget.webp', tertawa:'teh-osa-baru-tertawa.webp', tertawa2:'teh-osa-tertawa2.webp',
+  tolehJauhKanan:'teh-osa-toleh-jauh-kanan.webp', tolehJauhKiri:'teh-osa-toleh-jauh-kiri.webp', tunjukAtas:'teh-osa-baru2-tunjuk-atas.webp', tunjukBawah:'teh-osa-baru2-tunjuk-bawah.webp',
+  tunjukDiri:'teh-osa-tunjuk-diri.webp', tunjukKanan:'teh-osa-tunjuk-kanan.webp', tunjukKiri:'teh-osa-tunjuk-kiri.webp', tunjukPenonton:'teh-osa-tunjuk-penonton.webp',
+  wajahCeria:'teh-osa-wajah-ceria.webp', wajahHangat:'teh-osa-wajah-hangat.webp', wajahRamah:'teh-osa-wajah-ramah.webp', yakin:'teh-osa-yakin.webp',
+  senang:'teh-osa-baru-diam.webp',
+};
+const FRAME_ROBOT={
+  utama:'robot-osa-3d.webp', alisMikir:'robot-osa-alis-mikir.webp', alisNaik:'robot-osa-alis-naik.webp', alisSenang:'robot-osa-alis-senang.webp',
+  anggukDalam:'robot-osa-angguk-dalam.webp', anggukKecil:'robot-osa-angguk-kecil.webp', anggukSenyum:'robot-osa-angguk-senyum.webp', bangga:'robot-osa-bangga.webp',
+  berpikir:'robot-osa-berpikir.webp', bersyukur:'robot-osa-bersyukur.webp', bibirRapat:'robot-osa-bibir-rapat.webp', bicaraKecil:'robot-osa-bicara-kecil.webp',
+  bicaraSemangat:'robot-osa-bicara-semangat.webp', bicara:'robot-osa-bicara.webp', bingung:'robot-osa-bingung.webp', cemburuLucu:'robot-osa-cemburu-lucu.webp',
+  ciumDuaTangan:'robot-osa-cium-dua-tangan.webp', ciumJauh:'robot-osa-cium-jauh.webp', duaTangan:'robot-osa-dua-tangan.webp', empati:'robot-osa-empati.webp',
+  empati2:'robot-osa-empati2.webp', fokus:'robot-osa-fokus.webp', gelengKanan:'robot-osa-geleng-kanan.webp', gelengKiri:'robot-osa-geleng-kiri.webp',
+  gigiSenyumTipis:'robot-osa-gigi-senyum-tipis.webp', gugup:'robot-osa-gugup.webp', haru:'robot-osa-haru.webp', hatiDuaTangan:'robot-osa-hati-dua-tangan.webp',
+  hatiJari:'robot-osa-hati-jari.webp', hidungKerut:'robot-osa-hidung-kerut.webp', hitungDua:'robot-osa-hitung-dua.webp', hitungEmpat:'robot-osa-hitung-empat.webp',
+  hitungLima:'robot-osa-hitung-lima.webp', hitungSatu:'robot-osa-hitung-satu.webp', hitungTiga:'robot-osa-hitung-tiga.webp', ideMuncul:'robot-osa-ide-muncul.webp',
+  jelaskanDua:'robot-osa-jelaskan-dua.webp', jelaskanKanan:'robot-osa-jelaskan-kanan.webp', jelaskanKiri:'robot-osa-jelaskan-kiri.webp', jempolBawah:'robot-osa-jempol-bawah.webp',
+  jempolDua:'robot-osa-jempol-dua.webp', jempol:'robot-osa-jempol.webp', kagetBesar:'robot-osa-kaget-besar.webp', kecewa:'robot-osa-kecewa.webp',
+  kedipKanan:'robot-osa-kedip-kanan.webp', kedipKiri:'robot-osa-kedip-kiri.webp', kedip:'robot-osa-kedip.webp', kedip2:'robot-osa-kedip2.webp',
+  kepalaAtas:'robot-osa-kepala-atas.webp', kepalaDongak:'robot-osa-kepala-dongak.webp', kepalaKananDalam:'robot-osa-kepala-kanan-dalam.webp', kepalaKanan:'robot-osa-kepala-kanan.webp',
+  kepalaKiriDalam:'robot-osa-kepala-kiri-dalam.webp', kepalaKiri:'robot-osa-kepala-kiri.webp', kepalaTengah:'robot-osa-kepala-tengah.webp', kepalaTunduk:'robot-osa-kepala-tunduk.webp',
+  khawatir:'robot-osa-khawatir.webp', lambaianCepat:'robot-osa-lambaian-cepat.webp', lambaianDua:'robot-osa-lambaian-dua.webp', lambaianKanan:'robot-osa-lambaian-kanan.webp',
+  lambaianKiri:'robot-osa-lambaian-kiri.webp', lega:'robot-osa-lega.webp', lelah:'robot-osa-lelah.webp', maluBesar:'robot-osa-malu-besar.webp',
+  manyun:'robot-osa-manyun.webp', mataBerbinar:'robot-osa-mata-berbinar.webp', mataMelebar:'robot-osa-mata-melebar.webp', mataMenyipit:'robot-osa-mata-menyipit.webp',
+  mataSenyum:'robot-osa-mata-senyum.webp', mataTerpejam:'robot-osa-mata-terpejam.webp', mataTertawa:'robot-osa-mata-tertawa.webp', melambai:'robot-osa-melambai.webp',
+  menangis:'robot-osa-menangis.webp', mengangguk:'robot-osa-mengangguk.webp', menjelaskan:'robot-osa-menjelaskan.webp', menolehKanan:'robot-osa-menoleh-kanan.webp',
+  menolehKiri:'robot-osa-menoleh-kiri.webp', menunjuk:'robot-osa-menunjuk.webp', mikirAtas:'robot-osa-mikir-atas.webp', mikirSamping:'robot-osa-mikir-samping.webp',
+  miringKananDalam:'robot-osa-miring-kanan-dalam.webp', miringKanan:'robot-osa-miring-kanan.webp', miringKiriDalam:'robot-osa-miring-kiri-dalam.webp', miringKiri:'robot-osa-miring-kiri.webp',
+  miringSenyum:'robot-osa-miring-senyum.webp', mulutAKecil:'robot-osa-mulut-a-kecil.webp', mulutALebar:'robot-osa-mulut-a-lebar.webp', mulutASenyum:'robot-osa-mulut-a-senyum.webp',
+  mulutA:'robot-osa-mulut-a.webp', mulutEKecil:'robot-osa-mulut-e-kecil.webp', mulutELebar:'robot-osa-mulut-e-lebar.webp', mulutE:'robot-osa-mulut-e.webp',
+  mulutGigi:'robot-osa-mulut-gigi.webp', mulutIKecil:'robot-osa-mulut-i-kecil.webp', mulutILebar:'robot-osa-mulut-i-lebar.webp', mulutI:'robot-osa-mulut-i.webp',
+  mulutKaget:'robot-osa-mulut-kaget.webp', mulutOKecil:'robot-osa-mulut-o-kecil.webp', mulutOLebar:'robot-osa-mulut-o-lebar.webp', mulutOSenyum:'robot-osa-mulut-o-senyum.webp',
+  mulutO:'robot-osa-mulut-o.webp', mulutSenyumBicara:'robot-osa-mulut-senyum-bicara.webp', mulutTawa:'robot-osa-mulut-tawa.webp', mulutTutup:'robot-osa-mulut-tutup.webp',
+  mulutUKecil:'robot-osa-mulut-u-kecil.webp', mulutULebar:'robot-osa-mulut-u-lebar.webp', mulutU:'robot-osa-mulut-u.webp', paham:'robot-osa-paham.webp',
+  pandangAtas:'robot-osa-pandang-atas.webp', pandangBawah:'robot-osa-pandang-bawah.webp', pandangKananAtas:'robot-osa-pandang-kanan-atas.webp', pandangKananBawah:'robot-osa-pandang-kanan-bawah.webp',
+  pandangKanan:'robot-osa-pandang-kanan.webp', pandangKiriAtas:'robot-osa-pandang-kiri-atas.webp', pandangKiriBawah:'robot-osa-pandang-kiri-bawah.webp', pandangKiri:'robot-osa-pandang-kiri.webp',
+  pelukUdara:'robot-osa-peluk-udara.webp', penasaranBesar:'robot-osa-penasaran-besar.webp', penasaran:'robot-osa-penasaran.webp', pipiMerah:'robot-osa-pipi-merah.webp',
+  pipiNaik:'robot-osa-pipi-naik.webp', poseBacaKomentar:'robot-osa-pose-baca-komentar.webp', poseBukaLive:'robot-osa-pose-buka-live.webp', poseDadahPenutup:'robot-osa-pose-dadah-penutup.webp',
+  poseDengarCurhat:'robot-osa-pose-dengar-curhat.webp', poseDengar:'robot-osa-pose-dengar.webp', poseGiveaway:'robot-osa-pose-giveaway.webp', poseJoget:'robot-osa-pose-joget.webp',
+  poseNyanyi:'robot-osa-pose-nyanyi.webp', posePenutup:'robot-osa-pose-penutup.webp', posePresentasi:'robot-osa-pose-presentasi.webp', poseSambut:'robot-osa-pose-sambut.webp',
+  poseSapaNama:'robot-osa-pose-sapa-nama.webp', poseSemangat:'robot-osa-pose-semangat.webp', poseUmumkan:'robot-osa-pose-umumkan.webp', ragu:'robot-osa-ragu.webp',
+  salamDuaTangan:'robot-osa-salam-dua-tangan.webp', santai:'robot-osa-santai.webp', satuJari:'robot-osa-satu-jari.webp', sedihAirmata:'robot-osa-sedih-airmata.webp',
+  sedihDalam:'robot-osa-sedih-dalam.webp', sedihTipis:'robot-osa-sedih-tipis.webp', semangat:'robot-osa-semangat.webp', senangBesar:'robot-osa-senang-besar.webp',
+  senang2:'robot-osa-senang2.webp', senyumLebar:'robot-osa-senyum-lebar.webp', senyumLembut:'robot-osa-senyum-lembut.webp', senyumMalu:'robot-osa-senyum-malu.webp',
+  senyumPercaya:'robot-osa-senyum-percaya.webp', senyum:'robot-osa-senyum.webp', serius:'robot-osa-serius.webp', takut:'robot-osa-takut.webp',
+  tanganAngkat:'robot-osa-tangan-angkat.webp', tanganDadaDua:'robot-osa-tangan-dada-dua.webp', tanganDada:'robot-osa-tangan-dada.webp', tanganDagu:'robot-osa-tangan-dagu.webp',
+  tanganDoa:'robot-osa-tangan-doa.webp', tanganHati:'robot-osa-tangan-hati.webp', tanganHeadset:'robot-osa-tangan-headset.webp', tanganHijab:'robot-osa-tangan-hijab.webp',
+  tanganKening:'robot-osa-tangan-kening.webp', tanganLayar:'robot-osa-tangan-layar.webp', tanganMemanggil:'robot-osa-tangan-memanggil.webp', tanganMenahan:'robot-osa-tangan-menahan.webp',
+  tanganMengajak:'robot-osa-tangan-mengajak.webp', tanganMenghitung:'robot-osa-tangan-menghitung.webp', tanganMenyapa:'robot-osa-tangan-menyapa.webp', tanganMic:'robot-osa-tangan-mic.webp',
+  tanganMulutKaget:'robot-osa-tangan-mulut-kaget.webp', tanganMulutTawa:'robot-osa-tangan-mulut-tawa.webp', tanganOke:'robot-osa-tangan-oke.webp', tanganPeace:'robot-osa-tangan-peace.webp',
+  tanganPersilakan:'robot-osa-tangan-persilakan.webp', tanganPipi:'robot-osa-tangan-pipi.webp', tanganRentang:'robot-osa-tangan-rentang.webp', tanganSalam:'robot-osa-tangan-salam.webp',
+  tanganSambut:'robot-osa-tangan-sambut.webp', tanganSamping:'robot-osa-tangan-samping.webp', tanganStop:'robot-osa-tangan-stop.webp', tanganTerbuka:'robot-osa-tangan-terbuka.webp',
+  tawaLepas:'robot-osa-tawa-lepas.webp', tegas:'robot-osa-tegas.webp', tepukAtas:'robot-osa-tepuk-atas.webp', tepukSatu:'robot-osa-tepuk-satu.webp',
+  tepukTangan:'robot-osa-tepuk-tangan.webp', terkejut:'robot-osa-terkejut.webp', tertawa:'robot-osa-tertawa.webp', tertawa2:'robot-osa-tertawa2.webp',
+  tolehJauhKanan:'robot-osa-toleh-jauh-kanan.webp', tolehJauhKiri:'robot-osa-toleh-jauh-kiri.webp', tunjukAtas:'robot-osa-tunjuk-atas.webp', tunjukBawah:'robot-osa-tunjuk-bawah.webp',
+  tunjukDiri:'robot-osa-tunjuk-diri.webp', tunjukKanan:'robot-osa-tunjuk-kanan.webp', tunjukKiri:'robot-osa-tunjuk-kiri.webp', tunjukPenonton:'robot-osa-tunjuk-penonton.webp',
+  wajahCeria:'robot-osa-wajah-ceria.webp', wajahHangat:'robot-osa-wajah-hangat.webp', wajahRamah:'robot-osa-wajah-ramah.webp', yakin:'robot-osa-yakin.webp',
+  senang:'robot-osa-3d.webp',
+};
+/* Pilihan karakter tersimpan di browser: 'teh' (Teh OSA) atau 'robot' (Robot OSA). */
+function karakterAktif(){return localStorage.getItem('osaKarakter')==='robot'?'robot':'teh';}
+let FRAME=karakterAktif()==='robot'?FRAME_ROBOT:FRAME_TEH;
+const frameHilang=new Set();
+/* Preload bertahap supaya HP ringan: gambar utama dulu, sisanya menyusul. */
+const FRAME_DIPAKAI=['mulutTutup','mulutA','mulutI','mulutU','mulutE','mulutO','senyum','bicara','kedip','melambai','menjelaskan','tanganTerbuka','tanganMengajak','jempol','satuJari','menunjuk','tanganDada','ciumJauh','tepukTangan'];
+function preloadFrame(){FRAME_DIPAKAI.forEach((nama,idx)=>{setTimeout(()=>{const im=new Image();im.onerror=()=>frameHilang.add(nama);im.src=FRAME[nama];},idx*60);});}
+preloadFrame();
+
+/* ---------- Gesture tangan saja ----------
+   Badan diam konsisten. Saat bicara hanya mulut yang bergerak;
+   gesture tangan hanya sesekali di awal/jeda kalimat, lalu kembali
+   ke pose utama. Tidak ada pergantian gambar saat idle. */
+const POOL={
+  sapa:['melambai'],syukur:['tanganDada'],semangat:['jempol'],
+  tunjuk:['menunjuk','satuJari'],hitung:['satuJari'],sayang:['ciumJauh'],
+  tawa:['tepukTangan'],empati:['tanganDada'],kaget:['tanganTerbuka'],
+  mikir:['satuJari'],jelaskan:['menjelaskan','tanganTerbuka','tanganMengajak'],
+  pamit:['melambai'],nyanyi:['tepukTangan']
+};
+const _gilir={};
+function ambilPool(nama){
+  const pool=POOL[nama]||POOL.jelaskan;
+  _gilir[nama]=((_gilir[nama]||0)+1)%pool.length;
+  return pool[_gilir[nama]];
+}
+let gambarSendiri=localStorage.getItem('osaGambar')||null;
+let mood='senang';
+let sedangBicara=false;
+let timerKedip=null,timerPengaman=null;
+let jadwalViseme=[];
+let frameSekarang='mulutTutup',timerCrossfade=null;
+function setFrame(nama,transisi=180){
+  if(gambarSendiri)return;
+  if(frameHilang.has(nama))nama=(nama==='kedip'||nama==='kedip2')?'senang':(FRAME[mood]?mood:'senang');
+  const src=FRAME[nama]||FRAME.senang;
+  if(nama===frameSekarang&&imgOsa.src.endsWith(src))return;
+  frameSekarang=nama;
+  clearTimeout(timerCrossfade);
+  imgOsa2.style.transitionDuration=transisi+'ms';
+  imgOsa2.onload=()=>{
+    if(frameSekarang!==nama)return;
+    imgOsa2.style.opacity='1';
+    timerCrossfade=setTimeout(()=>{imgOsa.src=src;imgOsa2.style.opacity='0';},transisi+20);
+  };
+  imgOsa2.onerror=()=>{imgOsa.src=FRAME.senang;imgOsa2.style.opacity='0';};
+  imgOsa2.src=src;
+}
+imgOsa.onerror=()=>{
+  if(gambarSendiri)return;
+  if(!imgOsa.src.endsWith(FRAME.senang)){imgOsa.src=FRAME.senang;log('Satu file gambar belum ada di repo, '+namaAgent()+' pakai gambar utama untuk gerakan itu.');}
+};
+if(gambarSendiri)imgOsa.src=gambarSendiri;
+
+function jadwalKedip(){
+  clearTimeout(timerKedip);
+  timerKedip=setTimeout(()=>{
+    if(!sedangBicara&&!gambarSendiri){setFrame('kedip',70);setTimeout(()=>{if(!sedangBicara)setFrame('mulutTutup',90);},150);}
+    jadwalKedip();
+  },3800+Math.random()*2700);
+}
+jadwalKedip();
+/* Viseme perkiraan dari teks: bentuk mulut mengikuti bunyi huruf.
+   Ini mendekati lip-sync, bukan lip-sync persis per kata. */
+const VISEME={a:['mulutA'],i:['mulutI'],u:['mulutU'],e:['mulutE'],o:['mulutO'],tutup:['mulutTutup'],senyum:['senyum'],bicara:['bicara']};
+const _vis={};
+function visemePilih(jenis){const p=VISEME[jenis]||VISEME.bicara;_vis[jenis]=((_vis[jenis]||0)+1)%p.length;return p[_vis[jenis]];}
+function visemeDariTeks(teks){
+  const hasil=[];const t=(teks||'').toLowerCase();
+  for(const ch of t){
+    if('aiueo'.includes(ch))hasil.push([visemePilih(ch),120]);
+    else if('mbp'.includes(ch))hasil.push([visemePilih('tutup'),95]);
+    else if('fv'.includes(ch))hasil.push([visemePilih('i'),85]);
+    else if('wq'.includes(ch))hasil.push([visemePilih('u'),90]);
+    else if(',.!?;:'.includes(ch))hasil.push([visemePilih('senyum'),340]);
+    else if(ch===' ')hasil.push([null,80]);
+    else if(/[a-z]/.test(ch))hasil.push([visemePilih('bicara'),72]);
+  }
+  return hasil;
+}
+function gestureUntuk(teks){
+  const t=(teks||'').toLowerCase();
+  if(/dadah|sampai jumpa|pamit|selamat tinggal/.test(t))return ambilPool('pamit');
+  if(/halo|hai|selamat datang|assalamu|selamat pagi|selamat malam/.test(t))return ambilPool('sapa');
+  if(/terima kasih|syukur|alhamdulillah|amin/.test(t))return ambilPool('syukur');
+  if(/nyanyi|lagu|joget|musik/.test(t))return ambilPool('nyanyi');
+  if(/semangat|berhasil|selamat|hebat|mantap|rezeki|menang|giveaway|hadiah/.test(t))return ambilPool('semangat');
+  if(/pertama|kedua|ketiga|keempat|kelima|langkah|hitung/.test(t))return ambilPool('hitung');
+  if(/coba|dengarkan|ingat|satu|perhatikan/.test(t))return ambilPool('tunjuk');
+  if(/kamu|kalian|siapa yang/.test(t))return ambilPool('tunjuk');
+  if(/sayang|cinta|kangen|rindu/.test(t))return ambilPool('sayang');
+  if(/haha|lucu|ngakak|bercanda/.test(t))return ambilPool('tawa');
+  if(/sedih|galau|maaf|sabar|menangis|kecewa|khawatir/.test(t))return ambilPool('empati');
+  if(/wah|wow|amazing|luar biasa|kaget/.test(t))return ambilPool('kaget');
+  if(/kenapa|bagaimana|mungkin|pikir|bingung/.test(t))return ambilPool('mikir');
+  return ambilPool('jelaskan');
+}
+let teksBicara='';
+function mulaiBicara(teks){
+  sedangBicara=true;
+  jadwalViseme.forEach(clearTimeout);jadwalViseme=[];
+  if(gambarSendiri)return;
+  const isi=teks||teksBicara||'';
+  /* Gesture pembuka ditahan cukup lama (900ms) supaya tidak berkedip cepat,
+     lalu mulut mengikuti kata. Badan tetap diam, hanya crossfade halus. */
+  setFrame(gestureUntuk(isi),260);
+  const mentah=visemeDariTeks(isi);
+  const urutan=[];
+  mentah.forEach(([frame,durasi])=>{
+    const akhir=urutan[urutan.length-1];
+    if(akhir&&akhir[0]===frame)akhir[1]+=durasi; else urutan.push([frame,durasi]);
+  });
+  let waktu=900;
+  urutan.forEach(([frame,durasi])=>{
+    if(frame)jadwalViseme.push(setTimeout(()=>{if(sedangBicara)setFrame(frame,55);},waktu));
+    waktu+=durasi;
+  });
+}
+function selesaiBicara(){
+  sedangBicara=false;
+  clearTimeout(timerPengaman);
+  jadwalViseme.forEach(clearTimeout);jadwalViseme=[];
+  setFrame(gestureUntuk(teksBicara),260);
+  jadwalViseme.push(setTimeout(()=>{if(!sedangBicara)setFrame('mulutTutup',220);},1100));
+  $('ekspresi').textContent=namaAgent()+' · 😌 Diam';
+}
+
+/* ---------- Suara ---------- */
+let sudahInteraksi=false,perluSapaan=false;
+const GAYA_SUARA={lembut:{pitch:1.15,rate:0.95},ceria:{pitch:1.35,rate:1.05},dewasa:{pitch:0.95,rate:0.92},santai:{pitch:1.05,rate:0.85}};
+function gayaSuara(){return GAYA_SUARA[localStorage.getItem('osaGayaSuara')]||GAYA_SUARA.lembut;}
+function daftarSuaraIndonesia(){
+  const semua=speechSynthesis.getVoices();
+  const id=semua.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('id'));
+  return id.length?id:semua;
+}
+function pilihSuara(){
+  const daftar=daftarSuaraIndonesia();
+  const tersimpan=localStorage.getItem('osaSuaraNama');
+  return daftar.find(v=>v.name===tersimpan)
+      || daftar.find(v=>/gadis|indonesia/i.test(v.name))
+      || daftar[0] || null;
+}
+function isiPilihanSuara(){
+  const sel=$('pilihanSuara'); if(!sel)return;
+  const daftar=daftarSuaraIndonesia(); const tersimpan=localStorage.getItem('osaSuaraNama');
+  sel.innerHTML='';
+  if(!daftar.length){sel.innerHTML='<option value="">Suara bawaan perangkat</option>';return;}
+  daftar.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';if(v.name===tersimpan)o.selected=true;sel.appendChild(o);});
+  if(!tersimpan&&pilihSuara())sel.value=pilihSuara().name;
+}
+function dengarSampel(){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance('Halo, ini aku '+namaAgent()+'. Senang bisa ngobrol sama kamu.');
+  u.lang='id-ID';const g=gayaSuara();u.pitch=g.pitch;u.rate=g.rate;
+  const v=pilihSuara();if(v)u.voice=v;
+  u.onstart=()=>mulaiBicara(u.text);u.onend=()=>selesaiBicara();u.onerror=()=>selesaiBicara();
+  speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window){
+  speechSynthesis.getVoices();isiPilihanSuara();
+  $('gayaSuara').value=localStorage.getItem('osaGayaSuara')||'lembut';
+  $('pilihanSuara').addEventListener('change',e=>{localStorage.setItem('osaSuaraNama',e.target.value);dengarSampel();});
+  $('gayaSuara').addEventListener('change',e=>{localStorage.setItem('osaGayaSuara',e.target.value);dengarSampel();});
+  $('sampelSuara').onclick=dengarSampel;
+  speechSynthesis.onvoiceschanged=()=>{speechSynthesis.getVoices();isiPilihanSuara();};
+}
+let idSuara=0;
+function suara(teks){
+  jedaDengar();   // mic berhenti dulu supaya tidak menangkap suara agent sendiri
+  if(!('speechSynthesis' in window)){log('Browser ini tidak mendukung suara.');jadwalDengar(600);return;}
+  speechSynthesis.cancel();
+  const idKu=++idSuara;let sudahSelesai=false;
+  const beres=()=>{if(sudahSelesai||idKu!==idSuara)return;sudahSelesai=true;selesaiBicara();jadwalDengar(500);};
+  const u=new SpeechSynthesisUtterance(teks);
+  u.lang='id-ID';const _g=gayaSuara();u.rate=_g.rate;u.pitch=_g.pitch;
+  const v=pilihSuara();
+  if(v)u.voice=v;
+  u.onstart=()=>mulaiBicara(teks);
+  u.onend=beres;
+  u.onerror=e=>{
+    beres();
+    // Suara otomatis saat halaman dibuka sering diblokir HP sebelum ada sentuhan.
+    // Sapaan diulang pada sentuhan pertama, jadi tidak hilang begitu saja.
+    if(!sudahInteraksi&&(e.error==='not-allowed'||e.error==='interrupted'))perluSapaan=true;
+  };
+  speechSynthesis.speak(u);
+  // Pengaman: sebagian browser tidak mengirim onend. Perkiraan lama bicara
+  // dari panjang teks, supaya mulut Teh OSA tidak bergerak terus.
+  clearTimeout(timerPengaman);
+  timerPengaman=setTimeout(beres,Math.max(2500,teks.length*110));
+  teksBicara=teks;mulaiBicara(teks);
+}
+function sapaanAwal(){
+  const a=namaAgent(),o=namaPemilik();
+  return (a==='Teh OSA'
+    ?'Halo, panggil aku OSA, atau kalau kamu orang Sunda, panggil aku Teh OSA. '
+    :a==='Robot OSA'
+    ?'Halo, panggil aku Robot OSA. '
+    :'Halo, panggil aku '+a+'. ')
+    +'Aku Agent Live dari '+o+', siap menemani kamu ngobrol apa saja. Sini, cerita sama '+a+'.';
+}
+function tampil(teks){
+  diamSejak=Date.now();
+  $('subtitle').textContent=teks;log(namaAgent()+': '+teks);
+  const t=teks.toLowerCase();
+  if(/sedih|galau|maaf|menangis|sabar ya|yang kuat/.test(t)){mood='senang';$('ekspresi').textContent=namaAgent()+' · 🥺 Ikut sedih';}
+  else if(/haha|lucu|bercanda|ngakak/.test(t)){mood='senang';$('ekspresi').textContent=namaAgent()+' · 😂 Tertawa';}
+  else if(/wah|wow|luar biasa/.test(t)){mood='senang';$('ekspresi').textContent=namaAgent()+' · 😲 Terkejut';}
+  else if(/semangat|rezeki|berhasil|selamat/.test(t)){mood='senang';$('ekspresi').textContent=namaAgent()+' · 🤩 Semangat';}
+  else{mood='senang';$('ekspresi').textContent=namaAgent()+' · 😊 Senang';}
+  suara(teks);
+}
+
+/* ---------- Otak (server Cloudflare) ---------- */
+function rapikanServer(nilai){
+  let s=(nilai||'').trim().replace(/\/+$/,'');
+  if(s&&!/^https?:\/\//i.test(s))s='https://'+s;   // boleh tanpa https://
+  return s;
+}
+const serverTersimpan=localStorage.getItem('osaServer');
+$('server').value=(!serverTersimpan||serverTersimpan.includes('namaakun'))?'https://osa-brain.aitueasy.workers.dev':serverTersimpan;
+$('server').addEventListener('input',()=>{
+  localStorage.setItem('osaServer',rapikanServer($('server').value));
+});
+let sudahPerkenalan=false; const riwayat=[]; /* perkenalan hanya sapaan pembuka, satu kali per sesi ngobrol */
+async function tanya(pesan){
+  const pembuka=!sudahPerkenalan; sudahPerkenalan=true;
+  const server=rapikanServer($('server').value);
+  $('server').value=server;
+  localStorage.setItem('osaServer',server);
+  if(!server){tampil('Server Otak OSA belum diisi, '+namaPemilik()+'. Isi alamat Cloudflare Worker dulu ya.');return;}
+  log('Kamu: '+pesan);
+  try{
+    const r=await fetch(server+'/',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({user:$('nama').value.trim()||'penonton',message:pesan,
+        agentName:namaAgent(),ownerName:namaPemilik(),
+        pembuka:pembuka,firstMessage:pembuka,history:riwayat.slice(-8),context:pembuka?('Ini sapaan pembuka. Perkenalkan dirimu satu kali: ini saya '+namaAgent()+(namaAgent()==='Teh OSA'?', kalau kamu orang Sunda panggil aku Teh OSA':'')+', Agent Live dari '+namaPemilik()+'. Lalu jawab pesan user.'):('Ini bukan sapaan pembuka. Jangan perkenalkan diri lagi, jangan mengulang sapaan awal, langsung jawab pesan user.')})});
+    const d=await r.json();
+    if(d.reply){riwayat.push({role:'user',text:pesan},{role:'assistant',text:d.reply});tampil(d.reply);}else throw new Error(d.error||'Server tidak menjawab');
+  }catch(e){
+    log('Otak AI gagal: '+e.message);
+    tampil('Maaf, otak '+namaAgent()+' lagi tidak nyambung. Cek alamat server dan Tes Otak dulu ya.');
+  }
+}
+$('kirim').onclick=()=>{const p=$('pesan').value.trim();if(p){tanya(p);$('pesan').value='';}};
+$('pesan').onkeydown=e=>{if(e.key==='Enter')$('kirim').click();};
+$('tes').onclick=()=>tanya('Halo '+namaAgent()+', kamu siapa?');
+$('stop').onclick=()=>hentikanNgobrol('Ngobrol suara dihentikan.');
+
+/* ---------- Mic: ngobrol suara live terus-menerus ----------
+   Sekali klik Ngobrol Suara: mic mendengar -> agent menjawab dengan suara
+   (mic jeda selama agent bicara) -> mic otomatis mendengar lagi, berulang
+   sampai user menekan Hentikan Ngobrol / Berhenti. */
+let rec=null,modeNgobrol=false,recAktif=false,timerDengar=null,errorMicBeruntun=0;
+function labelMic(){$('mic').textContent=modeNgobrol?'🔴 Hentikan Ngobrol':'🎤 Ngobrol Suara';}
+function jedaDengar(){
+  clearTimeout(timerDengar);
+  if(rec&&recAktif){try{rec.stop();}catch(_){}}
+}
+function jadwalDengar(ms){
+  clearTimeout(timerDengar);
+  if(!modeNgobrol)return;
+  timerDengar=setTimeout(mulaiDengar,ms||600);
+}
+function hentikanNgobrol(pesan){
+  modeNgobrol=false;clearTimeout(timerDengar);jedaDengar();labelMic();
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  selesaiBicara();
+  if(pesan){$('subtitle').textContent=pesan;log(pesan);}
+}
+function mulaiDengar(){
+  if(!modeNgobrol||recAktif||sedangBicara)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){hentikanNgobrol('Browser ini belum mendukung mic. Pakai Chrome ya.');return;}
+  rec=new SR();rec.lang='id-ID';rec.interimResults=false;rec.continuous=false;
+  let dapatHasil=false;
+  rec.onresult=e=>{
+    const teks=(e.results[0]&&e.results[0][0]&&e.results[0][0].transcript||'').trim();
+    if(!teks)return;
+    dapatHasil=true;errorMicBeruntun=0;
+    jedaDengar();          // berhenti dengar selama agent memproses & menjawab
+    tanya(teks);           // sesudah jawaban selesai, suara() menjadwalkan dengar lagi
+  };
+  rec.onerror=e=>{
+    log('Mic error: '+e.error);
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+      hentikanNgobrol('Mic belum diizinkan. Izinkan mic untuk halaman ini di Chrome ya.');
+      return;
+    }
+    if(e.error==='aborted')return;   // jeda yang disengaja, bukan kegagalan
+    errorMicBeruntun++;
+    if(errorMicBeruntun>=5){
+      hentikanNgobrol('Mic berkali-kali error ('+e.error+'). Ngobrol suara dihentikan, klik Ngobrol Suara untuk coba lagi.');
+    }
+    // no-speech/network/dll: onend akan menjadwalkan dengar lagi
+  };
+  rec.onend=()=>{
+    recAktif=false;
+    if(modeNgobrol&&!sedangBicara&&!dapatHasil)jadwalDengar(500);
+  };
+  try{
+    rec.start();recAktif=true;
+    $('subtitle').textContent=namaAgent()+' mendengarkan... silakan bicara.';
+  }catch(e){
+    recAktif=false;log('Mic gagal mulai: '+e.message);jadwalDengar(1000);
+  }
+}
+$('mic').onclick=()=>{
+  if(modeNgobrol){hentikanNgobrol('Ngobrol suara dihentikan.');return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){tampil('Browser ini belum mendukung mic. Pakai Chrome ya.');return;}
+  modeNgobrol=true;errorMicBeruntun=0;labelMic();
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  selesaiBicara();
+  log('Mode ngobrol suara LIVE aktif. Bicara saja, '+namaAgent()+' menjawab lalu mendengarkan lagi. Tekan Hentikan Ngobrol untuk berhenti.');
+  mulaiDengar();
+};
+
+/* ---------- Ganti gambar sendiri ----------
+   Gambar pilihan user dikecilkan dulu sebelum disimpan, supaya foto HP
+   yang besar tidak gagal tersimpan diam-diam. Selama gambar sendiri
+   dipakai, ekspresi wajah bawaan nonaktif; tombol reset mengembalikannya. */
+$('gantiGambar').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);
+  const im=new Image();
+  im.onload=()=>{
+    const maks=800,skala=Math.min(1,maks/Math.max(im.width,im.height));
+    const c=document.createElement('canvas');
+    c.width=Math.round(im.width*skala);c.height=Math.round(im.height*skala);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    gambarSendiri=(/png|webp/i.test(f.type))?c.toDataURL('image/png'):c.toDataURL('image/jpeg',0.85);
+    imgOsa.src=gambarSendiri;
+    try{
+      localStorage.setItem('osaGambar',gambarSendiri);
+      log('Gambar '+namaAgent()+' diganti dan tersimpan di browser ini.');
+    }catch(_){
+      log('Gambar '+namaAgent()+' diganti untuk sesi ini, tapi tidak bisa tersimpan permanen di browser (penyimpanan penuh).');
+    }
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);log('File itu tidak bisa dibaca sebagai gambar.');};
+  im.src=url;
+};
+$('resetGambar').onclick=()=>{
+  localStorage.removeItem('osaGambar');
+  gambarSendiri=null;
+  imgOsa.src=FRAME[mood]||FRAME.senang;
+  log('Gambar '+namaAgent()+' dikembalikan semula, ekspresi wajah aktif lagi.');
+};
+
+
+/* ---------- Pilihan karakter Teh OSA / Robot OSA (Menu Pro) ---------- */
+function terapkanKarakter(){
+  const k=karakterAktif();
+  FRAME=k==='robot'?FRAME_ROBOT:FRAME_TEH;
+  $('pilihanKarakter').value=k;
+}
+$('pilihanKarakter').addEventListener('change',e=>{
+  localStorage.setItem('osaKarakter',e.target.value==='robot'?'robot':'teh');
+  terapkanKarakter();
+  frameHilang.clear();
+  /* Gambar upload sendiri dimatikan supaya karakter pilihan langsung tampil. */
+  localStorage.removeItem('osaGambar');gambarSendiri=null;
+  frameSekarang='';
+  preloadFrame();terapkanNama();setFrame('mulutTutup',260);
+  log('Karakter diganti menjadi '+namaAgent()+' dan tersimpan di browser ini.');
+});
+terapkanKarakter();terapkanNama();
+if(!gambarSendiri){frameSekarang='';setFrame('mulutTutup',0);}
+
+/* ---------- Berasa hidup: menyapa duluan kalau diam ---------- */
+function sapaanHidup(){
+  const a=namaAgent();
+  return ['Eh, masih di sini kan? '+a+' temani ngobrol ya.',
+   'Lagi mikirin apa? Cerita dong sama '+a+'.',
+   'Kalau lagi galau atau bosan, sini ngobrol sama '+a+'.',
+   'Mau pantun, bercanda, atau curhat? '+a+' siap.',
+   'Jangan diam saja, '+a+' kangen diajak ngobrol.'];
+}
+let diamSejak=Date.now();
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{
+  diamSejak=Date.now();
+  if(!sudahInteraksi){
+    sudahInteraksi=true;
+    perluSapaan=false;
+  }
+}));
+/* Tidak ada sapaan otomatis saat diam; ekspresi/gesture hanya saat ngobrol. */
+/* Default diam: tidak menyapa sendiri sebelum diajak ngobrol. */
+setFrame('mulutTutup');
+</script>
+</body>
+</html>
